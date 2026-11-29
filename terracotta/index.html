@@ -73,8 +73,8 @@
 <body>
 <div class="wrap">
   <h1>Order terracotta samples</h1>
-  <p class="intro">Choose up to four samples. They are free and we post them to you anywhere in New Zealand.</p>
-  <ol class="steps"><li><b>1</b>Pick up to 4 samples</li><li><b>2</b>See your sample guide</li><li><b>3</b>Tell us where to send them</li></ol>
+  <p class="intro">Choose your samples and we post them to you anywhere in New Zealand.</p>
+  <ol class="steps"><li><b>1</b>Pick your samples</li><li><b>2</b>See your sample guide</li><li><b>3</b>Tell us where to send them</li></ol>
 
   <div class="tabs" role="tablist">
     <button class="chip" data-sec="bpk" aria-pressed="true">Natural terracotta</button>
@@ -212,13 +212,13 @@ var DATA = {"colours":[{"id":"col-brown","name":"Brown","img":"https://pictures.
   function toggle(id){
     var i=idx(id);
     if(i>=0)picked.splice(i,1);
-    else{ if(picked.length>=MAX){alert("You can choose up to "+MAX+" samples. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
+    else{ if(picked.length>=MAX){alert("That is as many samples as we can send in one request. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
     refresh();
   }
   function refresh(){
     document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
     $("bar").classList.toggle("on",picked.length>0);
-    $("cnt").textContent=picked.length+" of "+MAX+" chosen";
+    $("cnt").textContent=picked.length+" chosen";
     var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var s=document.createElement("span"); thumb(byId[p.id],s); m.appendChild(s);});
   }
   function shapesFor(colour){return DATA.shapes.filter(function(s){return !s.big||colour===DATA.big_colour;});}

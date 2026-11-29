@@ -106,7 +106,7 @@
 
   <div id="viewC">
   <h1>Choose your Sonite colours</h1>
-  <p class="intro">407 mosaic colours. Tap a colour to see it larger, choose up to four to compare side by side, then ask us for samples.</p>
+  <p class="intro">407 mosaic colours. Tap a colour to see it larger, choose a few to compare side by side, then ask us for samples.</p>
 
   <p class="label">Collection</p>
   <div class="filters" id="collections" role="group" aria-label="Collection"></div>
@@ -482,7 +482,7 @@
   $("bigAdd").onclick=function(){
     if(curPat){ var on=pat!==curPat.id; setPat(on?curPat.id:null); if(on) closeViewer(); return; }
     var was=isPicked(current);
-    if(!toggle(current)){ $("bigMsg").textContent="You can compare up to four colours. Remove one to add another."; return; }
+    if(!toggle(current)){ $("bigMsg").textContent="That is as many colours as you can compare at once. Remove one to add another."; return; }
     if(!was) closeViewer();
   };
   $("bigZoom").onclick=function(){

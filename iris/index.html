@@ -86,8 +86,8 @@
 <body>
 <div class="wrap">
   <h1>Order Iris samples</h1>
-  <p class="intro">Hand-glazed tiles made in Thailand, in more than 180 colours and over 60 formats. Choose up to four colours, tell us the format you have in mind, and we post the samples free anywhere in New Zealand.</p>
-  <ol class="steps"><li><b>1</b>Pick up to 4 colours</li><li><b>2</b>Choose a format for each, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
+  <p class="intro">Hand-glazed tiles made in Thailand, in more than 180 colours and over 60 formats. Choose your colours, tell us the format you have in mind, and we post the samples to you anywhere in New Zealand.</p>
+  <ol class="steps"><li><b>1</b>Pick your colours</li><li><b>2</b>Choose a format for each, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
 
   <div class="banner" id="banner"></div>
 
@@ -200,14 +200,14 @@ var DATA = {"colours":[{"id":"candy-almond","name":"Almond","finish":"Gloss","la
   function toggle(id){
     var i=idx(id);
     if(i>=0)picked.splice(i,1);
-    else{ if(picked.length>=MAX){alert("You can choose up to "+MAX+" colours. Remove one to add another.");return;}
+    else{ if(picked.length>=MAX){alert("That is as many colours as we can send in one request. Remove one to add another.");return;}
       picked.push({id:id,group:preFormat?preFormat.group:"",format:preFormat?preFormat.id:""}); }
     refresh();
   }
   function refresh(){
     document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
     $("bar").classList.toggle("on",picked.length>0);
-    $("cnt").textContent=picked.length+" of "+MAX+" chosen";
+    $("cnt").textContent=picked.length+" chosen";
     var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var im=document.createElement("img"); im.src=swatch(C[p.id]); im.alt=C[p.id].name; m.appendChild(im);});
   }
 

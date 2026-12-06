@@ -9,57 +9,68 @@
   html,body{margin:0;background:transparent}
   body{font-family:thsk,Arial,sans-serif;font-size:16px;color:#333}
   .wrap{padding:2px 2px 8px}
-  h2{color:#106b00;font-weight:normal;font-size:20px;margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid #106b00}
+  h2{color:#106b00;font-weight:normal;font-size:20px;margin:26px 0 4px;padding-bottom:4px;border-bottom:2px solid #106b00}
   h2:first-child{margin-top:4px}
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+  .lead{font-size:14px;color:#666;margin:8px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;margin-top:14px}
   .c{text-align:center}
-  .c a{text-decoration:none;color:inherit}
-  .lay{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-  .c b{display:block;font-size:16px;margin:8px 0 6px}
-  .fins{display:flex;gap:8px;justify-content:center}
-  .fins a{display:block;width:46%;border-radius:6px;padding:3px}
-  .fins a:hover,.fins a:focus-visible,.c>a:focus-visible{background:#f4f6f0;outline:none}
-  .fins img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-  .fins span{display:block;font-size:13px;color:#555;margin-top:4px;line-height:1.2}
-  .fins .none{width:46%;padding:3px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#777;font-style:italic;aspect-ratio:1/1}
+  .c b{display:block;font-size:16px;margin:0 0 6px}
+  .fins{display:flex;gap:10px;justify-content:center}
+  .fins a{display:block;width:46%;border-radius:14px;padding:3px;text-decoration:none;color:inherit}
+  .fins a:hover,.fins a:focus-visible{background:#f4f6f0;outline:none}
+  .fins img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+  .fins span{display:block;font-size:13px;color:#555;margin-top:5px;line-height:1.2}
+  .fins .none{width:46%;padding:3px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#777;font-style:italic;aspect-ratio:1/1;border:1px dashed #ccc;border-radius:14px;box-sizing:border-box}
+  .laid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;margin-top:14px}
+  .laid figure{margin:0;text-align:center}
+  .laid img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+  .laid figcaption{font-size:14px;margin-top:6px}
   .bar{display:flex;justify-content:center;margin-top:24px}
   .btn{font:inherit;font-weight:bold;color:#fff;background:#106b00;border-radius:999px;padding:11px 24px;text-decoration:none}
   .btn:hover{background:#0c5200}
   .note{font-size:14px;color:#666;font-style:italic;margin:14px 0 0;text-align:center}
-  @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.laid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="wrap" id="w"></div>
 <script>
 var COLS = [{"slug":"kaolin","name":"Kaolin","group":"Natural clays","fin":["u","g"]},{"slug":"laterite","name":"Laterite","group":"Natural clays","fin":["u","g"]},{"slug":"terracotta","name":"Terracotta","group":"Natural clays","fin":["u","g"]},{"slug":"granite","name":"Granite","group":"Coloured clays","fin":["u","g"]},{"slug":"sandstone","name":"Sandstone","group":"Coloured clays","fin":["u","g"]},{"slug":"light-pink","name":"Light Pink","group":"Coloured clays","fin":["u","g"]},{"slug":"brown","name":"Brown","group":"Coloured clays","fin":["u","g"]},{"slug":"light-green","name":"Light Green","group":"Coloured clays","fin":["u","g"]},{"slug":"light-yellow","name":"Light Yellow","group":"Coloured clays","fin":["u","g"]},{"slug":"light-grey","name":"Light Grey","group":"Coloured clays","fin":["u","g"]},{"slug":"light-purple","name":"Light Purple","group":"Coloured clays","fin":["u","g"]},{"slug":"light-blue","name":"Light Blue","group":"Coloured clays","fin":["u","g"]},{"slug":"cocoa","name":"Cocoa","group":"Coloured clays","fin":["u"]},{"slug":"pale-blue","name":"Pale Blue","group":"Coloured clays","fin":["u","g"]},{"slug":"light-black","name":"Light Black","group":"Coloured clays","fin":["u","g"]}];
+var LAID = ["laterite", "terracotta", "granite", "sandstone", "light-pink", "brown", "light-green", "light-yellow", "light-grey", "light-purple", "light-blue", "cocoa", "pale-blue", "light-black"];
 (function(){
   var PICK="https://rlmet.github.io/sonite-colours/coloured-terracotta/";
   var w=document.getElementById("w"), BASE=location.href.replace(/\?.*$/,"").replace(/[^\/]*$/,"");
   function link(id){return PICK+"?pick="+encodeURIComponent(id);}
+  function el(t,c,txt){var e=document.createElement(t); if(c)e.className=c; if(txt)e.textContent=txt; return e;}
   ["Natural clays","Coloured clays"].forEach(function(g){
     var list=COLS.filter(function(c){return c.group===g;}); if(!list.length)return;
-    var h=document.createElement("h2"); h.textContent=g; w.appendChild(h);
-    var grid=document.createElement("div"); grid.className="grid"; w.appendChild(grid);
+    w.appendChild(el("h2","",g));
+    var grid=el("div","grid"); w.appendChild(grid);
     list.forEach(function(c){
-      var d=document.createElement("div"); d.className="c";
-      var a=document.createElement("a"); a.href=link("ct-"+c.slug+"-u"); a.target="_top";
-      var im=new Image(); im.className="lay"; im.loading="lazy"; im.width=232; im.height=378; im.src=BASE+"lay/"+c.slug+".jpg";
-      im.alt=c.name+" unglazed Coloured Terracotta tiles laid together"; a.appendChild(im); d.appendChild(a);
-      var b=document.createElement("b"); b.textContent=c.name; d.appendChild(b);
-      var f=document.createElement("div"); f.className="fins";
+      var d=el("div","c"); d.appendChild(el("b","",c.name));
+      var f=el("div","fins");
       [["u","Unglazed"],["g","Clear glazed"]].forEach(function(x){
-        if(c.fin.indexOf(x[0])<0){var n=document.createElement("div"); n.className="none"; n.textContent="Unglazed only"; f.appendChild(n); return;}
-        var l=document.createElement("a"); l.href=link("ct-"+c.slug+"-"+x[0]); l.target="_top";
+        if(c.fin.indexOf(x[0])<0){f.appendChild(el("div","none","Unglazed only")); return;}
+        var l=el("a"); l.href=link("ct-"+c.slug+"-"+x[0]); l.target="_top";
         var ci=new Image(); ci.loading="lazy"; ci.width=300; ci.height=300; ci.src=BASE+"sw/ct-"+c.slug+"-"+x[0]+".jpg";
         ci.alt=c.name+" Coloured Terracotta, "+x[1].toLowerCase(); l.appendChild(ci);
-        var s=document.createElement("span"); s.textContent=x[1]; l.appendChild(s); f.appendChild(l);
+        l.appendChild(el("span","",x[1])); f.appendChild(l);
       });
       d.appendChild(f); grid.appendChild(d);
     });
   });
-  var bar=document.createElement("div"); bar.className="bar"; bar.innerHTML='<a class="btn" target="_top">Ask for samples</a>'; bar.firstChild.href=PICK; w.appendChild(bar);
-  var n=document.createElement("p"); n.className="note"; n.textContent="Tap a colour to ask for a sample. The large photos show unglazed tiles laid together. Colours are a representation: clay varies from tile to tile and batch to batch."; w.appendChild(n);
+  var bar=el("div","bar"); var b=el("a","btn","Ask for samples"); b.href=PICK; b.target="_top"; bar.appendChild(b); w.appendChild(bar);
+  w.appendChild(el("p","note","Tap a colour to ask for a sample. Colours are a representation: clay varies from tile to tile and batch to batch."));
+  if(LAID.length){
+    w.appendChild(el("h2","","Laid tiles"));
+    w.appendChild(el("p","lead","Photos of tiles laid together. Light and camera change how a colour looks, so please check a sample before you choose."));
+    var lg=el("div","laid"); w.appendChild(lg);
+    LAID.forEach(function(s){
+      var c=COLS.filter(function(x){return x.slug===s;})[0];
+      var fg=el("figure"); var im=new Image(); im.loading="lazy"; im.width=232; im.height=378; im.src=BASE+"lay/"+s+".jpg";
+      im.alt=c.name+" Coloured Terracotta tiles laid together"; fg.appendChild(im); fg.appendChild(el("figcaption","",c.name)); lg.appendChild(fg);
+    });
+  }
   function send(){ if(window.parent===window)return; var h=Math.ceil(w.getBoundingClientRect().height)+4;
     try{window.parent.postMessage({met:"ct-gallery",h:h},"*");}catch(e){} }
   window.addEventListener("resize",send); window.addEventListener("load",send); send(); setTimeout(send,400); setTimeout(send,1500);

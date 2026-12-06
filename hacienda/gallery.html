@@ -35,13 +35,13 @@ var COLOURS = [{"id":"hac-rosy-white","name":"Rosy White","family":"White and cr
     var h=document.createElement("h2"); h.textContent=f; w.appendChild(h);
     var g=document.createElement("div"); g.className="grid"; w.appendChild(g);
     list.forEach(function(c){
-      var a=document.createElement("a"); a.className="sw"; a.href=BASE+"index.html?pick="+encodeURIComponent(c.id); a.target="_top";
+      var a=document.createElement("a"); a.className="sw"; a.href="https://www.middleearthtiles.com/hacienda-samples/?pick="+encodeURIComponent(c.id); a.target="_top";
       a.innerHTML='<img loading="lazy" width="400" height="200"><b></b>';
       var im=a.querySelector("img"); im.src=BASE+"sw/"+c.id+".jpg"; im.alt=c.name+" Hacienda glazed tile";
       a.querySelector("b").textContent=c.name; g.appendChild(a);
     });
   });
-  var bar=document.createElement("div"); bar.className="bar"; bar.innerHTML='<a class="btn" target="_top">Order samples</a>'; bar.firstChild.href=BASE+"index.html"; w.appendChild(bar);
+  var bar=document.createElement("div"); bar.className="bar"; bar.innerHTML='<a class="btn" target="_top">Order samples</a>'; bar.firstChild.href="https://www.middleearthtiles.com/hacienda-samples/"; w.appendChild(bar);
   var n=document.createElement("p"); n.className="note"; n.textContent="Tap a colour to order a sample. Colours are a representation: hand-applied glazes vary from tile to tile and batch to batch."; w.appendChild(n);
   function send(){ if(window.parent===window)return; var h=Math.ceil(w.getBoundingClientRect().height)+4;
     try{window.parent.postMessage({met:"hacienda-gallery",h:h},"*");}catch(e){} }

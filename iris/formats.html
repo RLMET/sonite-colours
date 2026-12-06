@@ -94,7 +94,7 @@
       var h=el("h2",null,g[1]); h.appendChild(el("small",null,fs.length+" format"+(fs.length===1?"":"s"))); s.appendChild(h);
       var grid=el("div","grid");
       fs.forEach(function(f){
-        var c=el("a","fm"); c.href=BASE+"?format="+encodeURIComponent(f.id); c.target="_top";
+        var c=el("a","fm"); c.href="https://www.middleearthtiles.com/iris-samples/?format="+encodeURIComponent(f.id); c.target="_top";
         var im=el("img"); im.loading="lazy"; im.width=240; im.height=240; im.src=BASE+"f/"+f.id+".png";
         im.alt=f.name+" "+(NOUN[f.group]||"mosaic")+" format drawing";
         c.appendChild(im); c.appendChild(el("b",null,f.name));
@@ -131,7 +131,7 @@
     var data=JSON.parse(grab(src,"var DATA")), groups=json(grab(src,"var GROUPS")), icons=json(grab(src,"var GROUP_ICON"));
     render(data.formats,groups,icons);
   }).catch(function(){
-    list.innerHTML='<p class="err">The formats could not load just now. <a href="'+BASE+'" target="_top">Open the Iris sample picker</a> to see every format.</p>'; send();
+    list.innerHTML='<p class="err">The formats could not load just now. <a href="https://www.middleearthtiles.com/iris-samples/" target="_top">Open the Iris sample picker</a> to see every format.</p>'; send();
   });
 })();
 </script>

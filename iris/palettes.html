@@ -42,7 +42,7 @@ var PALETTES = {"greens": {"now": ["glass-amazon", "candy-moss", "candy-otter-gr
   var C={}; DATA.colours.forEach(function(c){C[c.id]=c;});
   var BASE=location.href.replace(/[^\/]*$/,"");
   function add(box,id,extra){var c=C[id]; if(!c)return;
-    var a=document.createElement("a"); a.className=extra?"sw x":"sw"; a.href=BASE+"index.html?pick="+encodeURIComponent(id); a.target="_top";
+    var a=document.createElement("a"); a.className=extra?"sw x":"sw"; a.href="https://www.middleearthtiles.com/iris-samples/?pick="+encodeURIComponent(id); a.target="_top";
     a.innerHTML='<img loading="lazy" width="300" height="300"><b></b><small></small>';
     var im=a.querySelector("img"); im.src=BASE+"sw/"+id+".webp"; im.alt="Iris "+c.name+", "+c.label.toLowerCase()+" hand-glazed tile swatch";
     a.querySelector("b").textContent=c.name; a.querySelector("small").textContent=c.label; box.appendChild(a);}
@@ -75,7 +75,7 @@ var PALETTES = {"greens": {"now": ["glass-amazon", "candy-moss", "candy-otter-gr
   send(); setTimeout(send,300);
 
   btn.onclick=function(){
-    if(top&&!acked){ window.top.location.href=BASE+"palettes.html?set="+encodeURIComponent(key)+"&all=1"; return; }
+    if(top&&!acked){ var MAP={greens:"colour=green",light:"colour=white",warm:"colour=brown",blues:"colour=blue",bold:"colour=red",din:"set=din",shield:"set=shield"}; window.top.location.href="https://www.middleearthtiles.com/iris-samples/"+(MAP[key]?"?"+MAP[key]:""); return; }
     var open=!w.classList.contains("open"); w.classList.toggle("open",open);
     btn.setAttribute("aria-expanded",open?"true":"false"); lab.textContent=open?LESS:SHOW; layout(); send(!open);
   };

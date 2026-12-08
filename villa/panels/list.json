@@ -1,0 +1,434 @@
+[
+{
+"order": 0,
+"ser": "GT",
+"num": 1,
+"name": "Cloudy Sky",
+"code": "GT-01",
+"file": "villa-cloudy-sky-gt-01.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 1,
+"name": "Snow Glaze",
+"code": "NTA-01",
+"file": "villa-snow-glaze-nta-01.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 4,
+"name": "Ocean Blue",
+"code": "NTA-04",
+"file": "villa-ocean-blue-nta-04.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 8,
+"name": "Blossom Brown",
+"code": "NTA-08",
+"file": "villa-blossom-brown-nta-08.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 9,
+"name": "Coral Brown",
+"code": "NTA-09",
+"file": "villa-coral-brown-nta-09.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 10,
+"name": "Reddish Brown",
+"code": "NTA-10",
+"file": "villa-reddish-brown-nta-10.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 11,
+"name": "Light Amber",
+"code": "NTA-11",
+"file": "villa-light-amber-nta-11.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 14,
+"name": "Golden Brown",
+"code": "NTA-14",
+"file": "villa-golden-brown-nta-14.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 21,
+"name": "Blue Ribbon",
+"code": "NTA-21",
+"file": "villa-blue-ribbon-nta-21.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 22,
+"name": "Indigo Glaze",
+"code": "NTA-22",
+"file": "villa-indigo-glaze-nta-22.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 23,
+"name": "Twilight Blue",
+"code": "NTA-23",
+"file": "villa-twilight-blue-nta-23.jpg"
+},
+{
+"order": 0,
+"ser": "NTA",
+"num": 25,
+"name": "Blue Lilac",
+"code": "NTA-25",
+"file": "villa-blue-lilac-nta-25.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 1,
+"name": "Matt Snow",
+"code": "LSSP-01",
+"file": "villa-matt-snow-lssp-01.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 3,
+"name": "Sky Breeze",
+"code": "LSSP-03",
+"file": "villa-sky-breeze-lssp-03.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 5,
+"name": "Peacock Plume",
+"code": "LSSP-05",
+"file": "villa-peacock-plume-lssp-05.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 6,
+"name": "Nautical Blue",
+"code": "LSSP-06",
+"file": "villa-nautical-blue-lssp-06.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 9,
+"name": "Brown Cocoa",
+"code": "LSSP-09",
+"file": "villa-brown-cocoa-lssp-09.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 10,
+"name": "Chocolate",
+"code": "LSSP-10",
+"file": "villa-chocolate-lssp-10.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 11,
+"name": "Metalice Stone",
+"code": "LSSP-11",
+"file": "villa-metalice-stone-lssp-11.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 16,
+"name": "Tangerine",
+"code": "LSSP-16",
+"file": "villa-tangerine-lssp-16.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 17,
+"name": "Tiger",
+"code": "LSSP-17",
+"file": "villa-tiger-lssp-17.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 18,
+"name": "Maya",
+"code": "LSSP-18",
+"file": "villa-maya-lssp-18.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 19,
+"name": "Lemon",
+"code": "LSSP-19",
+"file": "villa-lemon-lssp-19.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 20,
+"name": "Cyber",
+"code": "LSSP-20",
+"file": "villa-cyber-lssp-20.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 21,
+"name": "Brick",
+"code": "LSSP-21",
+"file": "villa-brick-lssp-21.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 22,
+"name": "Persian",
+"code": "LSSP-22",
+"file": "villa-persian-lssp-22.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 23,
+"name": "Pearl River",
+"code": "LSSP-23",
+"file": "villa-pearl-river-lssp-23.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 24,
+"name": "Fossil",
+"code": "LSSP-24",
+"file": "villa-fossil-lssp-24.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 25,
+"name": "Carolina",
+"code": "LSSP-25",
+"file": "villa-carolina-lssp-25.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 26,
+"name": "Azure",
+"code": "LSSP-26",
+"file": "villa-azure-lssp-26.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 27,
+"name": "Jungle",
+"code": "LSSP-27",
+"file": "villa-jungle-lssp-27.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 28,
+"name": "Tortilla",
+"code": "LSSP-28",
+"file": "villa-tortilla-lssp-28.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 29,
+"name": "Carrot",
+"code": "LSSP-29",
+"file": "villa-carrot-lssp-29.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 30,
+"name": "Ecru",
+"code": "LSSP-30",
+"file": "villa-ecru-lssp-30.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 32,
+"name": "Espresso",
+"code": "LSSP-32",
+"file": "villa-espresso-lssp-32.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 33,
+"name": "Mink",
+"code": "LSSP-33",
+"file": "villa-mink-lssp-33.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 34,
+"name": "Mauve",
+"code": "LSSP-34",
+"file": "villa-mauve-lssp-34.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 35,
+"name": "Sepia",
+"code": "LSSP-35",
+"file": "villa-sepia-lssp-35.jpg"
+},
+{
+"order": 1,
+"ser": "LSSP",
+"num": 36,
+"name": "Shadow",
+"code": "LSSP-36",
+"file": "villa-shadow-lssp-36.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 1,
+"name": "Opaque White",
+"code": "PJ-01",
+"file": "villa-opaque-white-pj-01.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 2,
+"name": "Ivory",
+"code": "PJ-02",
+"file": "villa-ivory-pj-02.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 3,
+"name": "Ruby Red",
+"code": "PJ-03",
+"file": "villa-ruby-red-pj-03.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 6,
+"name": "Opaque Black",
+"code": "PJ-06",
+"file": "villa-opaque-black-pj-06.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 7,
+"name": "Navy Blue",
+"code": "PJ-07",
+"file": "villa-navy-blue-pj-07.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 8,
+"name": "Nimbus Grey",
+"code": "PJ-08",
+"file": "villa-nimbus-grey-pj-08.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 10,
+"name": "Candy Pink",
+"code": "PJ-10",
+"file": "villa-candy-pink-pj-10.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 11,
+"name": "Lemon Yellow",
+"code": "PJ-11",
+"file": "villa-lemon-yellow-pj-11.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 12,
+"name": "Marigold",
+"code": "PJ-12",
+"file": "villa-marigold-pj-12.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 13,
+"name": "Fern Green",
+"code": "PJ-13",
+"file": "villa-fern-green-pj-13.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 14,
+"name": "Turquoise",
+"code": "PJ-14",
+"file": "villa-turquoise-pj-14.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 16,
+"name": "Dark Green",
+"code": "PJ-16",
+"file": "villa-dark-green-pj-16.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 24,
+"name": "Baby Blue",
+"code": "PJ-24",
+"file": "villa-baby-blue-pj-24.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 30,
+"name": "Bright Orange",
+"code": "PJ-30",
+"file": "villa-bright-orange-pj-30.jpg"
+},
+{
+"order": 2,
+"ser": "PJ",
+"num": 31,
+"name": "Cherry Brown",
+"code": "PJ-31",
+"file": "villa-cherry-brown-pj-31.jpg"
+}
+]

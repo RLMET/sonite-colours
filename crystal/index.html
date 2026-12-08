@@ -82,8 +82,8 @@
 <body>
 <div class="wrap">
   <h1>Order Crystal Range samples</h1>
-  <p class="intro">Crackle-glazed ceramic tiles made by SPP Tile in Lampang, northern Thailand, in 32 colours. Choose your colours and we post the samples to you anywhere in New Zealand.</p>
-  <ol class="steps"><li><b>1</b>Pick your colours</li><li><b>2</b>Choose a size for each, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
+  <p class="intro">Crackle-glazed ceramic tiles made by SPP Tile in Lampang, northern Thailand, in 32 colours. We send the colour on a tile we have here, which may be a different size from the one you chose, and we&rsquo;ll let you know before anything is posted.</p>
+  <ol class="steps"><li><b>1</b>Pick your colours</li><li><b>2</b>Tell us the size you have in mind, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
   <div class="tabs" id="fams" role="group" aria-label="Colour"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="col"></div>
@@ -199,7 +199,7 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
       var e=byId[p.id], r=document.createElement("div"); r.className="pick";
       r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove">&times;</button>';
       thumb(e,r.querySelector(".th")); r.querySelector("b").textContent=title(e); r.querySelector("small").textContent=sub(e);
-      var sel=document.createElement("select"); sel.innerHTML='<option value="">Size: not sure yet</option>';
+      var sel=document.createElement("select"); sel.innerHTML='<option value="">Size you have in mind (optional)</option>';
       DATA.shapes.forEach(function(s){var o=document.createElement("option"); o.value=s.code; o.textContent=s.label; if(p.shape===s.code)o.selected=true; sel.appendChild(o);});
       var dr=document.createElement("span"); dr.className="shp";
       function drawSel(){var s=null; DATA.shapes.forEach(function(x){if(x.code===p.shape)s=x;}); dr.innerHTML=s?svg(s,e.o.hex):"";}

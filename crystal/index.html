@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Range tile samples | Middle Earth Tiles</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--olive:#464330;--green:#1C3A1E;--bright:#5C9D2F;--grey:#69685B;--cream:#F5F7F0;--line:#DEDFD6;--white:#fff;--clay:#B5653F}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:Aptos,"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:var(--olive);background:var(--white);line-height:1.45}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 110px}
+  h1{font-size:1.6rem;margin:0 0 6px;color:var(--green);font-weight:700}
+  h2{font-size:1.15rem;margin:22px 0 4px;color:var(--green)}
+  .intro{margin:0 0 14px;color:var(--grey);font-size:1rem;max-width:680px}
+  .steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;padding:0;list-style:none;font-size:.92rem;color:var(--olive)}
+  .steps li b{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;text-align:center;line-height:22px;font-size:.8rem;margin-right:6px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;position:sticky;top:0;background:#fff;padding:8px 0;z-index:5}
+  .chip{border:1px solid var(--line);background:var(--white);color:var(--olive);padding:8px 14px;border-radius:999px;font:inherit;font-size:.95rem;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--white)}
+  .blurb{color:var(--grey);font-size:.93rem;margin:0 0 12px;max-width:720px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .card{position:relative;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:6px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .card .pic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:4px;overflow:hidden}
+  .card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .pic svg{width:86%;height:86%}
+  .card .nm{display:block;margin:6px 3px 0;font-size:.88rem;line-height:1.25;font-weight:600}
+  .card .sz{display:block;margin:2px 3px 2px;font-size:.8rem;color:var(--grey)}
+  .card.picked{outline:3px solid var(--bright);outline-offset:-1px}
+  .card .tick{display:none;position:absolute;top:9px;right:9px;width:26px;height:26px;border-radius:50%;background:var(--bright);color:#fff;text-align:center;line-height:26px;font-weight:700}
+  .card.picked .tick{display:block}
+  .sec{display:none}.sec.on{display:block}
+  .note{margin:22px 0 0;color:var(--grey);font-size:.88rem}
+  .btn{display:inline-block;background:var(--bright);color:var(--white);border:0;border-radius:6px;padding:12px 18px;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;text-align:center}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.secondary{background:var(--white);color:var(--olive);border:1px solid var(--line)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:var(--green);color:var(--white);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:20}
+  .bar.on{display:flex}
+  .bar .mini{display:flex;gap:6px;align-items:center;overflow:hidden}
+  .bar .mini span{width:34px;height:34px;border-radius:4px;background:var(--cream);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+  .bar .mini span img{width:100%;height:100%;object-fit:cover}
+  .bar .mini span svg{width:80%;height:80%}
+  .overlay{position:fixed;inset:0;background:rgba(28,58,30,.88);display:none;align-items:flex-start;justify-content:center;z-index:30;padding:12px;overflow:auto}
+  .overlay.on{display:flex}
+  .panel{background:var(--white);border-radius:10px;width:100%;max-width:820px;padding:16px;margin:auto}
+  .panel h2{margin-top:4px}
+  .pick{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+  .pick .th{width:72px;height:72px;border-radius:6px;background:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .pick .th img{width:100%;height:100%;object-fit:cover}.pick .th svg{width:84%;height:84%}
+  .pick b{display:block}.pick small{color:var(--grey)}
+  .pick select{display:block;margin-top:6px;padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.9rem;max-width:100%}
+  .x{background:none;border:0;color:var(--grey);font-size:1.4rem;cursor:pointer;padding:4px 8px}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .form label{display:block;font-size:.9rem}
+  .form label span{color:#a33}
+  .form input,.form select,.form textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:1rem;color:var(--olive)}
+  .form textarea{min-height:70px}
+  .form .full{grid-column:1/-1}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .msg{margin:10px 0 0;color:#8a5a00;font-size:.92rem;min-height:1.2em}
+  .hint{margin:6px 0 12px;color:var(--grey);font-size:.92rem}
+  .cardimg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}
+  .done{text-align:center;padding:30px 10px}
+  .fullguide{position:fixed;inset:0;z-index:100;background:#fff;overflow:auto}
+  .fgbar{position:sticky;top:0;padding:8px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+  .fullguide img{width:100%;max-width:1400px;display:block;margin:0 auto}
+  @media(max-width:620px){.form{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+  .card .pic img{aspect-ratio:2/1!important;object-fit:cover}
+  .card .pic{aspect-ratio:2/1!important;border-radius:8px}
+  .card .pic img{border-radius:8px}
+  .bar .mini span{border-radius:5px}
+  .pick .th{border-radius:8px}
+  .pick .th img{aspect-ratio:2/1;object-fit:cover}
+  .shp{display:inline-block;width:64px;height:64px;vertical-align:middle;margin-left:8px}
+  .shp svg{width:100%;height:100%}
+  #fams{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Order Crystal Range samples</h1>
+  <p class="intro">Crackle-glazed ceramic tiles made by SPP Tile in Lampang, northern Thailand, in 32 colours. Choose your colours and we post the samples to you anywhere in New Zealand.</p>
+  <ol class="steps"><li><b>1</b>Pick your colours</li><li><b>2</b>Choose a size for each, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
+  <div class="tabs" id="fams" role="group" aria-label="Colour"></div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="col"></div>
+  <p class="note">Crackle glazes vary from tile to tile and from batch to batch, and screens show colour differently. Your sample is the final check. Questions? Call 09 360 2638 or email sales@middleearthtiles.co.nz.</p>
+</div>
+
+<div class="bar" id="bar">
+  <div class="mini" id="mini"></div>
+  <div><span id="cnt"></span> <button class="btn" id="go" type="button">Request my samples</button></div>
+</div>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div id="step1">
+      <h2>Your samples</h2>
+      <div id="picks"></div>
+      <h2>Your sample guide</h2>
+      <p class="hint">This is what we will send you with your samples. Tap it to see it full size.</p>
+      <div id="guide"></div>
+      <h2>Where should we send them?</h2>
+      <form class="form" id="sform" novalidate>
+        <label>Name <span>*</span><input name="name" autocomplete="name" required></label>
+        <label>Email <span>*</span><input name="email" type="email" autocomplete="email" required></label>
+        <label>Phone <span>*</span><input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Company or practice<input name="company" autocomplete="organization"></label>
+        <label class="full">Delivery address for your samples <span>*</span><textarea name="address" autocomplete="street-address" required></textarea></label>
+        <label>What is the project? <span>*</span><select name="project" required><option value="">Choose one</option><option>Home</option><option>Outdoor or landscape</option><option>Hospitality or retail</option><option>Office or commercial</option><option>Council or public space</option><option>Other</option></select></label>
+        <label>Where will the tiles go? <span>*</span><input name="where" placeholder="e.g. bathroom wall, bar front" required></label>
+        <label>Roughly how many square metres?<input name="area" inputmode="decimal" placeholder="e.g. 25"></label>
+        <label>When do you need them?<select name="when"><option value="">Choose one</option><option>Within a month</option><option>1 to 3 months</option><option>3 to 6 months</option><option>Just exploring</option></select></label>
+        <label class="full">Anything else we should know?<textarea name="notes"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      </form>
+      <div class="row">
+        <button class="btn" id="send" type="button">Send my request</button>
+        <button class="btn secondary" id="back" type="button">Back to the colours</button>
+      </div>
+      <p class="msg" id="msg"></p>
+    </div>
+    <div class="done" id="done" hidden>
+      <h2>Thank you, your request is on its way</h2>
+      <p id="doneText"></p>
+      <div class="row" style="justify-content:center"><button class="btn secondary" id="close" type="button">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman Blue", "family": "Blue", "hex": "#18294c", "spp": "R-Andaman Blue"}, {"id": "crystal-deep-andaman", "name": "Crystal Deep Andaman", "family": "Blue", "hex": "#1b1d2c", "spp": "R-Deep Andaman"}, {"id": "crystal-night-blue", "name": "Crystal Night Blue", "family": "Blue", "hex": "#154f8e", "spp": "R-Night Blue"}, {"id": "crystal-indigo-blue", "name": "Crystal Indigo Blue", "family": "Blue", "hex": "#103763", "spp": "R-Indigo Blue"}, {"id": "crystal-royal-blue", "name": "Crystal Royal Blue", "family": "Blue", "hex": "#193585", "spp": "R-Royal Blue"}, {"id": "crystal-ocean-blue", "name": "Crystal Ocean Blue", "family": "Blue", "hex": "#0f2941", "spp": "R-Ocean Blue"}, {"id": "crystal-oriental-blue", "name": "Crystal Oriental Blue", "family": "Blue", "hex": "#0d3e4d", "spp": "R-Oriental Blue"}, {"id": "crystal-aquamarine", "name": "Crystal Aquamarine", "family": "Aqua and turquoise", "hex": "#2689a1", "spp": "R-Aquamarine"}, {"id": "crystal-blue", "name": "Crystal Blue", "family": "Aqua and turquoise", "hex": "#157888", "spp": "R-Crystal Blue"}, {"id": "crystal-sky-blue", "name": "Crystal Sky Blue", "family": "Aqua and turquoise", "hex": "#0d475d", "spp": "R-Sky Blue"}, {"id": "crystal-opal", "name": "Crystal Opal", "family": "Aqua and turquoise", "hex": "#136889", "spp": "R-Opal"}, {"id": "crystal-turquoise-blue", "name": "Crystal Turquoise Blue", "family": "Aqua and turquoise", "hex": "#0d4e5c", "spp": "R-Turquoise Blue"}, {"id": "crystal-prueksa", "name": "Crystal Prueksa", "family": "Aqua and turquoise", "hex": "#1d8887", "spp": "R-Prueksa"}, {"id": "crystal-sweet-blue", "name": "Crystal Sweet Blue", "family": "Aqua and turquoise", "hex": "#168189", "spp": "R-Sweet Blue"}, {"id": "crystal-light-blue", "name": "Crystal Light Blue", "family": "Aqua and turquoise", "hex": "#2796a1", "spp": "R-Light Blue"}, {"id": "crystal-turquoise-green", "name": "Crystal Turquoise Green", "family": "Green", "hex": "#0e5058", "spp": "R-Turquoise Green"}, {"id": "crystal-copper-green", "name": "Crystal Copper Green", "family": "Green", "hex": "#0f362c", "spp": "R-Copper Green"}, {"id": "crystal-pine-green", "name": "Crystal Pine Green", "family": "Green", "hex": "#152b18", "spp": "R-Pine Green"}, {"id": "crystal-black-crow-green", "name": "Crystal Black Crow Green", "family": "Green", "hex": "#224d2b", "spp": "R-Black Crow Green"}, {"id": "crystal-dusk-green", "name": "Crystal Dusk Green", "family": "Green", "hex": "#467d4b", "spp": "R-Dusk Green"}, {"id": "crystal-gentle-green", "name": "Crystal Gentle Green", "family": "Green", "hex": "#3c9a94", "spp": "R-Gentle Green"}, {"id": "crystal-pastel-green", "name": "Crystal Pastel Green", "family": "Green", "hex": "#486d2c", "spp": "R-Pastel Green"}, {"id": "crystal-summer-green", "name": "Crystal Summer Green", "family": "Green", "hex": "#9aa270", "spp": "R-Summer Green"}, {"id": "crystal-glossy-green", "name": "Crystal Glossy Green", "family": "Green", "hex": "#bab9a3", "spp": "R-Glossy Green"}, {"id": "crystal-lemon-green", "name": "Crystal Lemon Green", "family": "Green", "hex": "#65782f", "spp": "R-Lemon Green"}, {"id": "crystal-ivory", "name": "Crystal Ivory", "family": "Ivory and grey", "hex": "#c8bea2", "spp": "R-Ivory"}, {"id": "crystal-silky-grey", "name": "Crystal Silky Grey", "family": "Ivory and grey", "hex": "#817e73", "spp": "R-Silky Grey"}, {"id": "crystal-grey", "name": "Crystal Grey", "family": "Ivory and grey", "hex": "#464746", "spp": "R-Grey"}, {"id": "crystal-grey-3", "name": "Crystal Grey 3", "family": "Ivory and grey", "hex": "#2c2e35", "spp": "R-Grey#3"}, {"id": "crystal-pink", "name": "Crystal Pink", "family": "Pink, yellow and brown", "hex": "#8e543c", "spp": "R-Pink"}, {"id": "crystal-golden-yellow", "name": "Crystal Golden Yellow", "family": "Pink, yellow and brown", "hex": "#92691f", "spp": "R-Golden Yellow"}, {"id": "crystal-golden-brown", "name": "Crystal Golden Brown", "family": "Pink, yellow and brown", "hex": "#6a270f", "spp": "R-Golden Brown"}], "shapes": [{"code": "SPP-100", "kind": "square", "label": "Square 100x100 mm", "w": 100, "h": 100}, {"code": "SPP-150", "kind": "square", "label": "Square 150x150 mm", "w": 150, "h": 150}, {"code": "SPP-050", "kind": "square", "label": "Square 50x50 mm", "w": 50, "h": 50}], "img_base": "https://rlmet.github.io/sonite-colours/crystal/swl/"};
+(function(){
+  var MAX=4, EMAIL="sales@middleearthtiles.co.nz";
+  var Q=new URLSearchParams(location.search);
+  var API=(Q.get("api")||"https://web-production-d7c2c.up.railway.app").replace(/\/+$/,"");
+  function $(id){return document.getElementById(id);}
+  var picked=[]; // {id,shape}
+  var byId={}; DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
+  var FAMS=["Blue", "Aqua and turquoise", "Green", "Ivory and grey", "Pink, yellow and brown"];
+  var fam="";
+
+  function pts(kind){
+    var p=[];
+    if(kind==="octagon"||kind==="octagon_dot"){var c=kind==="octagon"?0.29:0.12; p=[[c,0],[1-c,0],[1,c],[1,1-c],[1-c,1],[c,1],[0,1-c],[0,c]];}
+    else if(kind==="hexagon"){p=[[0.25,0.07],[0.75,0.07],[1,0.5],[0.75,0.93],[0.25,0.93],[0,0.5]];}
+    else if(kind==="hexagon_long"){p=[[0.2,0],[0.8,0],[1,0.5],[0.8,1],[0.2,1],[0,0.5]];}
+    else if(kind==="triangle"){p=[[0,1],[1,1],[1,0]];}
+    else if(kind==="diamond"){p=[[0.3,0],[1,0],[0.7,1],[0,1]];}
+    else if(kind==="fish"){var i;for(i=0;i<=20;i++)p.push([0.5-0.5*Math.cos(Math.PI*i/20),0.5-0.5*Math.sin(Math.PI*i/20)]);for(i=1;i<=10;i++)p.push([1-0.5*Math.sin(Math.PI/2*i/10),1-0.5*Math.cos(Math.PI/2*i/10)]);for(i=9;i>=1;i--)p.push([0.5*Math.sin(Math.PI/2*i/10),1-0.5*Math.cos(Math.PI/2*i/10)]);}
+    else {p=[[0,0],[1,0],[1,1],[0,1]];}
+    return p;
+  }
+  function shade(hex,k){var n=parseInt(hex.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;return "rgb("+Math.round(r*k)+","+Math.round(g*k)+","+Math.round(b*k)+")";}
+  function svg(s,hex){
+    var w=s.w,h=s.h,big=300,S=100,pad=4,sw=(S-2*pad)*w/big,sh=(S-2*pad)*h/big,x0=(S-sw)/2,y0=(S-sh)/2,edge=shade(hex,0.6),inner;
+    if(s.kind==="circle"){inner='<ellipse cx="50" cy="50" rx="'+sw/2+'" ry="'+sh/2+'" fill="'+hex+'" stroke="'+edge+'" stroke-width="1"/>';}
+    else{inner='<polygon points="'+pts(s.kind).map(function(q){return (x0+q[0]*sw).toFixed(1)+","+(y0+q[1]*sh).toFixed(1);}).join(" ")+'" fill="'+hex+'" stroke="'+edge+'" stroke-width="1"/>';}
+    return '<svg viewBox="0 0 100 100" aria-hidden="true">'+inner+'</svg>';
+  }
+  function thumb(entry,el){var o=entry.o, im=new Image(); im.alt=o.name+" Crystal Range tile"; im.loading="lazy"; im.src="sw/"+o.id+".jpg"; el.innerHTML=""; el.appendChild(im);}
+  function title(e){return e.o.name;}
+  function sub(e){return "Crystal Range";}
+
+  function makeCard(id){
+    var e=byId[id], b=document.createElement("button"); b.type="button"; b.className="card"; b.dataset.id=id; b.dataset.fam=e.o.family;
+    b.innerHTML='<span class="pic"></span><span class="nm"></span><span class="sz"></span><span class="tick">&#10003;</span>';
+    thumb(e,b.querySelector(".pic")); b.querySelector(".nm").textContent=e.o.name; b.querySelector(".sz").textContent=e.o.family;
+    b.onclick=function(){toggle(id);}; return b;
+  }
+  DATA.colours.forEach(function(c){$("col").appendChild(makeCard(c.id));});
+  function chip(t,on){var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t; b.setAttribute("aria-pressed",on?"true":"false"); return b;}
+  function paintFams(){
+    var box=$("fams"); box.innerHTML="";
+    [""].concat(FAMS).forEach(function(f){var b=chip(f||"All colours",fam===f); b.onclick=function(){fam=f; paintFams(); filter();}; box.appendChild(b);});
+  }
+  function filter(){var n=0; document.querySelectorAll("#col .card").forEach(function(c){var on=!fam||c.dataset.fam===fam; c.hidden=!on; if(on)n++;}); $("count").textContent=n+" colours shown";}
+  paintFams(); filter();
+
+  function idx(id){for(var i=0;i<picked.length;i++)if(picked[i].id===id)return i;return -1;}
+  function toggle(id){
+    var i=idx(id);
+    if(i>=0)picked.splice(i,1);
+    else{ if(picked.length>=MAX){alert("That is as many samples as we can send in one request. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
+    refresh();
+  }
+  function refresh(){
+    document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
+    $("bar").classList.toggle("on",picked.length>0);
+    $("cnt").textContent=picked.length+" chosen";
+    var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var s=document.createElement("span"); thumb(byId[p.id],s); m.appendChild(s);});
+  }
+  function renderPicks(){
+    var box=$("picks"); box.innerHTML="";
+    picked.forEach(function(p){
+      var e=byId[p.id], r=document.createElement("div"); r.className="pick";
+      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove">&times;</button>';
+      thumb(e,r.querySelector(".th")); r.querySelector("b").textContent=title(e); r.querySelector("small").textContent=sub(e);
+      var sel=document.createElement("select"); sel.innerHTML='<option value="">Size: not sure yet</option>';
+      DATA.shapes.forEach(function(s){var o=document.createElement("option"); o.value=s.code; o.textContent=s.label; if(p.shape===s.code)o.selected=true; sel.appendChild(o);});
+      var dr=document.createElement("span"); dr.className="shp";
+      function drawSel(){var s=null; DATA.shapes.forEach(function(x){if(x.code===p.shape)s=x;}); dr.innerHTML=s?svg(s,e.o.hex):"";}
+      sel.onchange=function(){p.shape=sel.value; drawSel(); renderGuide();};
+      r.children[1].appendChild(sel); r.children[1].appendChild(dr); drawSel();
+      r.querySelector(".x").onclick=function(){toggle(p.id); if(!picked.length){closeOv();return;} renderPicks(); renderGuide();};
+      box.appendChild(r);
+    });
+  }
+  var pre=Q.get("pick"); if(pre&&byId[pre]){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
+  var guideTimer=null;
+  function payloadPicks(){return picked.map(function(p){return {id:p.id,shape:p.shape};});}
+  function renderGuide(){
+    clearTimeout(guideTimer);
+    guideTimer=setTimeout(function(){
+      var g=$("guide"); g.innerHTML='<p class="hint">Making your sample guide...</p>';
+      fetch(API+"/crystal/sample-card",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({picks:payloadPicks()})})
+        .then(function(r){if(!r.ok)throw 0;return r.blob();})
+        .then(function(b){var u=URL.createObjectURL(b),im=document.createElement("img"); im.className="cardimg"; im.alt="Your Crystal Range sample guide"; im.src=u; im.onclick=function(){openFull(u);}; g.innerHTML=""; g.appendChild(im);})
+        .catch(function(){g.innerHTML='<p class="hint">Your sample guide could not be shown just now. We will still email it to you with your request.</p>';});
+    },350);
+  }
+  function openFull(u){var o=document.createElement("div"); o.className="fullguide"; o.innerHTML='<div class="fgbar"><button type="button" class="btn">Close</button></div><img alt="Your sample guide, full size">'; o.querySelector("img").src=u; o.querySelector("button").onclick=function(){o.parentNode.removeChild(o);}; document.body.appendChild(o);}
+  function openOv(){ $("step1").hidden=false; $("done").hidden=true; $("msg").textContent=""; renderPicks(); renderGuide(); $("ov").classList.add("on"); $("ov").scrollTop=0; }
+  function closeOv(){ $("ov").classList.remove("on"); }
+  $("go").onclick=openOv; $("back").onclick=closeOv;
+  $("close").onclick=function(){picked=[]; refresh(); closeOv(); document.getElementById("sform").reset();};
+  $("send").onclick=function(){
+    var f=$("sform"), d={}; new FormData(f).forEach(function(v,k){d[k]=v;});
+    var need=[["name","your name"],["email","your email"],["phone","your phone number"],["address","a delivery address"],["project","what the project is"],["where","where the tiles will go"]];
+    for(var i=0;i<need.length;i++){ if(!(d[need[i][0]]||"").trim()){ $("msg").textContent="Please add "+need[i][1]+"."; return; } }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())){ $("msg").textContent="Please check your email address."; return; }
+    d.picks=payloadPicks();
+    $("send").disabled=true; $("msg").textContent="Sending...";
+    fetch(API+"/crystal/sample-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        $("send").disabled=false;
+        if(!x.ok||!x.j.ok){ $("msg").textContent=(x.j&&x.j.error)||("Something went wrong. Please email "+EMAIL+"."); return; }
+        $("step1").hidden=true; $("done").hidden=false;
+        $("doneText").textContent=x.j.sent===false?"We have your request and will be in touch shortly. Your confirmation email may take a little longer than usual.":"We have emailed you a copy with your sample guide. We will be in touch shortly to confirm when your samples are on their way.";
+      })
+      .catch(function(){ $("send").disabled=false; $("msg").textContent="We could not send that just now. Please try again, or email "+EMAIL+"."; });
+  };
+})();
+</script>
+</body>
+</html>

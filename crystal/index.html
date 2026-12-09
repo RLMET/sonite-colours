@@ -146,7 +146,7 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
   var API=(Q.get("api")||"https://web-production-d7c2c.up.railway.app").replace(/\/+$/,"");
   function $(id){return document.getElementById(id);}
   var picked=[]; // {id,shape}
-  var SF=SampleFlow({key:"crystal",max:MAX,photos:"",onNext:function(){openOv();}});
+  var SF=SampleFlow({key:"crystal",max:MAX,photos:"https://www.middleearthtiles.com/crystal-range--view-tiles/",onNext:function(){openOv();}});
   function save(){SF.save(picked,!picked.length);}
   var byId={}; DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
   var FAMS=["Green", "Pink, yellow and brown", "Aqua and turquoise", "Blue", "Ivory and grey"];

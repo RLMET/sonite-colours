@@ -9,18 +9,20 @@
   html,body{margin:0;background:transparent}
   body{font-family:thsk,Arial,sans-serif;font-size:16px;color:#333}
   .wrap{padding:2px 2px 8px}
-  h2{color:#106b00;font-weight:normal;font-size:20px;margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid #106b00}
+  h2{display:flex;align-items:baseline;gap:8px;color:#106b00;font-weight:bold;font-size:15px;letter-spacing:.02em;margin:26px 0 0;padding-bottom:6px;border-bottom:1px solid #dcdcd4}
+  h2 span{color:#888;font-weight:normal;font-size:13px}
   h2:first-child{margin-top:4px}
-  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
-  a.sw{display:block;text-align:center;text-decoration:none;color:inherit;border-radius:6px;padding:4px}
-  a.sw:hover,a.sw:focus-visible{background:#f4f6f0;outline:none}
-  a.sw img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-  a.sw b{display:block;font-size:14px;margin-top:6px;line-height:1.2}
+  .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 14px;margin-top:14px}
+  a.sw{display:block;text-decoration:none;color:inherit}
+  a.sw img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:10px;transition:transform .15s,box-shadow .15s}
+  a.sw:hover img,a.sw:focus-visible img{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  a.sw:focus-visible{outline:2px solid #106b00;outline-offset:3px;border-radius:10px}
+  a.sw b{display:block;font-size:14px;font-weight:normal;margin-top:7px;line-height:1.25}
   .bar{display:flex;justify-content:center;margin-top:22px}
   .btn{font:inherit;font-weight:bold;color:#fff;background:#106b00;border-radius:999px;padding:11px 24px;text-decoration:none}
   .btn:hover{background:#0c5200}
   .note{font-size:14px;color:#666;font-style:italic;margin:14px 0 0;text-align:center}
-  @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+  @media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}a.sw b{font-size:13px}}
 </style>
 </head>
 <body>
@@ -28,16 +30,16 @@
 <script>
 var COLOURS = [{"id": "crystal-andaman-blue", "name": "Crystal Andaman Blue", "family": "Blue"}, {"id": "crystal-deep-andaman", "name": "Crystal Deep Andaman", "family": "Blue"}, {"id": "crystal-night-blue", "name": "Crystal Night Blue", "family": "Blue"}, {"id": "crystal-indigo-blue", "name": "Crystal Indigo Blue", "family": "Blue"}, {"id": "crystal-royal-blue", "name": "Crystal Royal Blue", "family": "Blue"}, {"id": "crystal-ocean-blue", "name": "Crystal Ocean Blue", "family": "Blue"}, {"id": "crystal-oriental-blue", "name": "Crystal Oriental Blue", "family": "Blue"}, {"id": "crystal-aquamarine", "name": "Crystal Aquamarine", "family": "Aqua and turquoise"}, {"id": "crystal-blue", "name": "Crystal Blue", "family": "Aqua and turquoise"}, {"id": "crystal-sky-blue", "name": "Crystal Sky Blue", "family": "Aqua and turquoise"}, {"id": "crystal-opal", "name": "Crystal Opal", "family": "Aqua and turquoise"}, {"id": "crystal-turquoise-blue", "name": "Crystal Turquoise Blue", "family": "Aqua and turquoise"}, {"id": "crystal-prueksa", "name": "Crystal Prueksa", "family": "Aqua and turquoise"}, {"id": "crystal-sweet-blue", "name": "Crystal Sweet Blue", "family": "Aqua and turquoise"}, {"id": "crystal-light-blue", "name": "Crystal Light Blue", "family": "Aqua and turquoise"}, {"id": "crystal-turquoise-green", "name": "Crystal Turquoise Green", "family": "Green"}, {"id": "crystal-copper-green", "name": "Crystal Copper Green", "family": "Green"}, {"id": "crystal-pine-green", "name": "Crystal Pine Green", "family": "Green"}, {"id": "crystal-black-crow-green", "name": "Crystal Black Crow Green", "family": "Green"}, {"id": "crystal-dusk-green", "name": "Crystal Dusk Green", "family": "Green"}, {"id": "crystal-gentle-green", "name": "Crystal Gentle Green", "family": "Green"}, {"id": "crystal-pastel-green", "name": "Crystal Pastel Green", "family": "Green"}, {"id": "crystal-summer-green", "name": "Crystal Summer Green", "family": "Green"}, {"id": "crystal-glossy-green", "name": "Crystal Glossy Green", "family": "Green"}, {"id": "crystal-lemon-green", "name": "Crystal Lemon Green", "family": "Green"}, {"id": "crystal-ivory", "name": "Crystal Ivory", "family": "Ivory and grey"}, {"id": "crystal-silky-grey", "name": "Crystal Silky Grey", "family": "Ivory and grey"}, {"id": "crystal-grey", "name": "Crystal Grey", "family": "Ivory and grey"}, {"id": "crystal-grey-3", "name": "Crystal Grey 3", "family": "Ivory and grey"}, {"id": "crystal-pink", "name": "Crystal Pink", "family": "Pink, yellow and brown"}, {"id": "crystal-golden-yellow", "name": "Crystal Golden Yellow", "family": "Pink, yellow and brown"}, {"id": "crystal-golden-brown", "name": "Crystal Golden Brown", "family": "Pink, yellow and brown"}];
 (function(){
-  var FAMS=["Blue", "Aqua and turquoise", "Green", "Ivory and grey", "Pink, yellow and brown"];
+  var FAMS=["Green", "Pink, yellow and brown", "Aqua and turquoise", "Blue", "Ivory and grey"];
   var w=document.getElementById("w"), BASE=location.href.replace(/[^\/]*$/,"").replace(/\?.*$/,"");
   FAMS.forEach(function(f){
     var list=COLOURS.filter(function(c){return c.family===f;}); if(!list.length)return;
-    var h=document.createElement("h2"); h.textContent=f; w.appendChild(h);
+    var h=document.createElement("h2"); h.textContent=f; var ct=document.createElement("span"); ct.textContent=list.length; h.appendChild(ct); w.appendChild(h);
     var g=document.createElement("div"); g.className="grid"; w.appendChild(g);
     list.forEach(function(c){
       var a=document.createElement("a"); a.className="sw"; a.href=BASE+"index.html?pick="+encodeURIComponent(c.id); a.target="_top";
-      a.innerHTML='<img loading="lazy" width="400" height="200"><b></b>';
-      var im=a.querySelector("img"); im.src=BASE+"sw/"+c.id+".jpg"; im.alt=c.name+" crackle glazed tile";
+      a.innerHTML='<img loading="lazy" width="480" height="480"><b></b>';
+      var im=a.querySelector("img"); im.src=BASE+"swq/"+c.id+".jpg"; im.alt=c.name+" crackle glazed tile";
       a.querySelector("b").textContent=c.name; g.appendChild(a);
     });
   });

@@ -68,12 +68,11 @@
   .fgbar{position:sticky;top:0;padding:8px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
   .fullguide img{width:100%;max-width:1400px;display:block;margin:0 auto}
   @media(max-width:620px){.form{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
-  .card .pic img{aspect-ratio:2/1!important;object-fit:cover}
-  .card .pic{aspect-ratio:2/1!important;border-radius:8px}
-  .card .pic img{border-radius:8px}
+  .card .pic{aspect-ratio:1/1;border-radius:10px}
+  .card .pic img{border-radius:10px}
   .bar .mini span{border-radius:5px}
   .pick .th{border-radius:8px}
-  .pick .th img{aspect-ratio:2/1;object-fit:cover}
+  .pick .th img{object-fit:cover}
   .shp{display:inline-block;width:64px;height:64px;vertical-align:middle;margin-left:8px}
   .shp svg{width:100%;height:100%}
   #fams{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
@@ -150,7 +149,7 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
   var SF=SampleFlow({key:"crystal",max:MAX,photos:"",onNext:function(){openOv();}});
   function save(){SF.save(picked,!picked.length);}
   var byId={}; DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
-  var FAMS=["Blue", "Aqua and turquoise", "Green", "Ivory and grey", "Pink, yellow and brown"];
+  var FAMS=["Green", "Pink, yellow and brown", "Aqua and turquoise", "Blue", "Ivory and grey"];
   var fam="";
 
   function pts(kind){
@@ -171,7 +170,7 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
     else{inner='<polygon points="'+pts(s.kind).map(function(q){return (x0+q[0]*sw).toFixed(1)+","+(y0+q[1]*sh).toFixed(1);}).join(" ")+'" fill="'+hex+'" stroke="'+edge+'" stroke-width="1"/>';}
     return '<svg viewBox="0 0 100 100" aria-hidden="true">'+inner+'</svg>';
   }
-  function thumb(entry,el){var o=entry.o, im=new Image(); im.alt=o.name+" Crystal Range tile"; im.loading="lazy"; im.src="sw/"+o.id+".jpg"; el.innerHTML=""; el.appendChild(im);}
+  function thumb(entry,el){var o=entry.o, im=new Image(); im.alt=o.name+" Crystal Range tile"; im.loading="lazy"; im.src="swq/"+o.id+".jpg"; el.innerHTML=""; el.appendChild(im);}
   function title(e){return e.o.name;}
   function sub(e){return "Crystal Range";}
 
@@ -181,7 +180,7 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
     thumb(e,b.querySelector(".pic")); b.querySelector(".nm").textContent=e.o.name; b.querySelector(".sz").textContent=e.o.family;
     b.onclick=function(){toggle(id);}; return b;
   }
-  DATA.colours.forEach(function(c){$("col").appendChild(makeCard(c.id));});
+  FAMS.forEach(function(f){DATA.colours.forEach(function(c){if(c.family===f)$("col").appendChild(makeCard(c.id));});});
   function chip(t,on){var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=t; b.setAttribute("aria-pressed",on?"true":"false"); return b;}
   function paintFams(){
     var box=$("fams"); box.innerHTML="";

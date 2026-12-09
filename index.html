@@ -96,12 +96,16 @@
   }
   @media (max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
+<link rel="stylesheet" href="sample-flow.css?v=1">
 </head>
 <body>
 <div class="wrap">
+  <div class="sf-sticky">
   <div class="tabs" role="tablist" aria-label="Colours or patterns">
     <button class="tab" id="tabC" role="tab" type="button" aria-selected="true">Colours</button>
     <button class="tab" id="tabP" role="tab" type="button" aria-selected="false">Patterns</button>
+  </div>
+  <div class="sf-strip" id="sfStrip" hidden><span id="sfStripCnt"></span><a href="#" id="sfStripNext">Next<span class="sf-long">: review and send</span> &rarr;</a></div>
   </div>
 
   <div id="viewC">
@@ -143,11 +147,11 @@
   </div>
 </div>
 
-<div class="bar" id="bar">
-  <span id="barText"></span>
-  <span class="barBtns"><button class="btn ghost" id="barSkip" type="button" hidden>Skip, compare</button>
-  <button class="btn" id="barGo" type="button">Compare side by side</button></span>
+<div class="bar sf-bar" id="bar" role="region" aria-label="Your samples">
+  <div class="sf-left"><div class="mini" id="mini"></div><div class="sf-txt"><b id="cnt"></b><small id="sfSub"></small></div></div>
+  <button class="sf-next" id="go" type="button">Next: review and send &rarr;</button>
 </div>
+<div class="sf-toast" id="sfToast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="viewer" role="dialog" aria-modal="true" aria-label="Colour detail">
   <div class="panel small">
@@ -164,21 +168,24 @@
 
 <div class="overlay" id="cmp" role="dialog" aria-modal="true" aria-label="Your colours side by side">
   <div class="panel wide">
+    <div class="sf-top"><button type="button" id="cmpBack">&larr; Keep browsing</button><a class="sf-photos" href="#">Look at the photos again</a></div>
     <h2 id="cmpTitle">Your colours, side by side</h2>
     <p class="hint">Tap a picture to see it larger. Use the cross to remove it.</p>
     <div class="compare" id="compare"></div>
     <div class="row">
-      <button class="btn" id="request" type="button">Request samples</button>
-      <button class="btn secondary" id="cmpMore" type="button">Choose more</button>
+      <button class="btn" id="request" type="button">Next: your details &rarr;</button>
+      <button class="btn sf-keep" id="cmpMore" type="button">Keep browsing</button>
       <button class="btn secondary" id="clear" type="button">Clear all</button>
     </div>
     <p class="msg" id="cmpMsg"></p>
+    <p class="sf-saved">Your choices stay saved on this device for 14 days. <a class="sf-photos" href="#">Look at the photos again</a></p>
   </div>
 </div>
 
 <div class="overlay" id="req" role="dialog" aria-modal="true" aria-label="Request your samples">
   <div class="panel wide req">
     <div id="reqForm">
+    <div class="sf-top"><button type="button" id="reqKeep">&larr; Keep browsing</button><a class="sf-photos" href="#">Look at the photos again</a></div>
     <h2>Your Sonite sample guide</h2>
     <p class="hint">Here is what you have chosen and why we show each picture. Add your details below and we will email you a copy of this guide with your request.</p>
     <div class="guide" id="guide"></div>
@@ -199,9 +206,10 @@
     </form>
     <div class="row">
       <button class="btn" id="send" type="button">Send my request</button>
-      <button class="btn secondary" id="reqBack" type="button">Back to my choices</button>
+      <button class="btn sf-keep" id="reqBack" type="button">Back to my choices</button>
     </div>
     <p class="msg" id="reqMsg"></p>
+    <p class="sf-saved">Your choices stay saved on this device for 14 days. <a class="sf-photos" href="#">Look at the photos again</a></p>
     </div>
     <div class="done" id="reqDone" hidden>
       <h2>Thank you, your request is on its way</h2>
@@ -210,6 +218,7 @@
     </div>
   </div>
 </div>
+<script src="sample-flow.js?v=1"></script>
 <script>
 (function(){
   var EMAIL="sales@middleearthtiles.co.nz", MAX=4;
@@ -253,6 +262,9 @@
   var PCOLS=["All"]; PATTERNS.forEach(function(p){if(PCOLS.indexOf(p.col)===-1)PCOLS.push(p.col);});
   var pat=null, pcol="All", pq="", mode="colours", curPat=null;
   function $(id){return document.getElementById(id);}
+  var SF=SampleFlow({key:"sonite",max:MAX,photos:"https://www.middleearthtiles.com/sonite-overview/",onNext:function(){openCmp();}});
+  var byUser=false;
+  function save(){SF.save({colours:picked.slice(),pattern:pat!==null?slugOf(PATTERNS[pat]):""},!picked.length&&pat===null);}
   function byCode(c){for(var i=0;i<COLOURS.length;i++){if(COLOURS[i].code===c&&true)return COLOURS[i];}return null;}
   function key(c){return c.series+"|"+c.code;}
   function find(k){for(var i=0;i<COLOURS.length;i++){if(key(COLOURS[i])===k)return COLOURS[i];}return null;}
@@ -375,14 +387,17 @@
     }
     $("cmpTitle").textContent=pat!==null?"Your choices, side by side":"Your colours, side by side";
     var any=picked.length||pat!==null;
-    $("bar").className="bar"+(any?" show":"");
-    var parts=[];
-    if(picked.length) parts.push(picked.length+(picked.length===1?" colour":" colours"));
-    if(pat!==null) parts.push("1 pattern");
-    $("barText").textContent=parts.join(" and ")+" chosen";
+    $("bar").className="bar sf-bar"+(any?" show":"");
     var needC=pat!==null&&!picked.length, needP=picked.length&&pat===null;
-    $("barGo").textContent=needC?"Now choose colours":(needP?"Now choose a pattern":"See my choices");
-    $("barSkip").style.display=(needC||needP)?"":"none";
+    var m=$("mini"); m.innerHTML="";
+    picked.forEach(function(k){var c=find(k),im=document.createElement("img"); im.src="s/"+c.file; im.alt=c.label; m.appendChild(im);});
+    if(pat!==null){var pim=document.createElement("img"); pim.referrerPolicy="no-referrer"; pim.src=PATTERNS[pat].thumb; pim.alt="Pattern "+PATTERNS[pat].name; m.appendChild(pim);}
+    var sub=$("sfSub"); sub.innerHTML="";
+    sub.appendChild(document.createTextNode(pat!==null?"Pattern: "+PATTERNS[pat].name+". ":"No pattern yet. "));
+    if(needC||needP){var sb=document.createElement("button"); sb.type="button"; sb.textContent=needC?"Choose your colours":"Choose a pattern"; sb.onclick=function(){setMode(needC?"colours":"patterns"); scrollTo(0,0);}; sub.appendChild(sb);}
+    else sub.appendChild(document.createTextNode("Saved on this device."));
+    SF.update(picked.length,{userAction:byUser,forceStrip:pat!==null,stripText:picked.length+" of "+MAX+" samples chosen"+(pat!==null?", plus a pattern":"")});
+    byUser=false; save();
     $("request").disabled=!(picked.length&&pat!==null);
     $("request").title=$("request").disabled?"Choose at least one colour and a pattern":"";
     $("cmpMsg").textContent="";
@@ -391,9 +406,10 @@
     var i=picked.indexOf(key(c));
     if(i!==-1){picked.splice(i,1);}
     else{if(picked.length>=MAX)return false; picked.push(key(c));}
-    renderGrid(); renderSelection(); syncViewer(); return true;
+    byUser=true; renderGrid(); renderSelection(); syncViewer(); return true;
   }
-  function setPat(id){ pat=id; renderPGrid(); renderSelection(); syncViewer(); }
+  function setPat(id){ pat=id; renderPGrid(); renderSelection(); syncViewer();
+    if(id!==null) SF.toast(picked.length?"<b>Pattern chosen.</b> Tap Next when you&rsquo;re ready.":"<b>Pattern chosen.</b> Now choose up to "+MAX+" colours on the Colours tab."); }
   function openPatViewer(p){
     curPat=p; current=null; $("bigImg").referrerPolicy="no-referrer"; $("bigImg").src=p.full; $("bigImg").alt="Sonite "+p.name+" mosaic pattern drawing";
     var m=$("bigMeta"); m.innerHTML=""; var b=document.createElement("b"); b.textContent=p.name; m.appendChild(b);
@@ -465,7 +481,7 @@
       .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};});})
       .then(function(x){
         btn.disabled=false; btn.textContent="Send my request";
-        if(x.j&&x.j.ok){ finish(x.j.sent!==false,o); }
+        if(x.j&&x.j.ok){ finish(x.j.sent!==false,o); clearAll(); SF.clear(); }
         else $("reqMsg").textContent=(x.j&&x.j.error)||"Something went wrong. Please try again.";
       })
       .catch(function(){ btn.disabled=false; btn.textContent="Send my request"; $("reqMsg").textContent="We could not send your request. Please check your connection and try again, or email sales@middleearthtiles.co.nz"; });
@@ -493,19 +509,16 @@
   $("bigClose").onclick=closeViewer;
   $("viewer").onclick=function(e){ if(e.target===$("viewer")) closeViewer(); };
   $("cmp").onclick=function(e){ if(e.target===$("cmp")) closeCmp(); };
-  $("barGo").onclick=function(){
-    if(pat!==null&&!picked.length){ setMode("colours"); scrollTo(0,0); }
-    else if(picked.length&&pat===null){ setMode("patterns"); scrollTo(0,0); }
-    else openCmp();
-  };
-  $("barSkip").onclick=openCmp;
+  $("cmpBack").onclick=closeCmp;
+  $("reqKeep").onclick=function(){ closeReq(); };
   $("request").onclick=openReq;
   $("send").onclick=sendReq;
   $("reqBack").onclick=function(){ closeReq(); openCmp(); };
   $("doneClose").onclick=function(){ closeReq(); };
   $("req").onclick=function(e){ if(e.target===$("req")) closeReq(); };
   $("cmpMore").onclick=closeCmp;
-  $("clear").onclick=function(){ picked=[]; pat=null; renderGrid(); if($("pgrid").children.length) renderPGrid(); renderSelection(); closeCmp(); };
+  function clearAll(){ picked=[]; pat=null; renderGrid(); if($("pgrid").children.length) renderPGrid(); renderSelection(); }
+  $("clear").onclick=function(){ clearAll(); closeCmp(); };
   document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ if(current||curPat) closeViewer(); else { closeCmp(); closeReq(); } } });
   $("tabC").onclick=function(){ setMode("colours"); };
   $("tabP").onclick=function(){ setMode("patterns"); };
@@ -514,6 +527,13 @@
   if(/patterns/i.test(location.hash)) setMode("patterns");
   var t; $("q").oninput=function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ q=v.trim(); renderGrid(); },150); };
 
+  // picks saved on this device come back ticked
+  (function(){
+    var d=SF.load(); if(!d) return;
+    (d.colours||[]).forEach(function(k){ if(find(k)&&picked.indexOf(k)===-1&&picked.length<MAX) picked.push(k); });
+    if(d.pattern) PATTERNS.forEach(function(p,i){ if(slugOf(p)===d.pattern) pat=i; });
+    if(pat!==null&&$("pgrid").children.length) renderPGrid();
+  })();
   renderChips(); renderGrid(); renderSelection();
 })();
 </script>

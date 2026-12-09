@@ -78,26 +78,32 @@
   .pick .th,.pick .th img{border-radius:12px}
   .bar .mini span,.bar .mini span img{border-radius:8px}
 </style>
+<link rel="stylesheet" href="../sample-flow.css?v=1">
 </head>
 <body>
 <div class="wrap">
   <h1>Order Coloured Terracotta samples</h1>
   <p class="intro">Terracotta tiles made in Thailand in 15 clay shades, unglazed or with a clear glaze that deepens the colour (Cocoa is unglazed only), in a wide range of shapes from 25x25 mosaics to 300x200. With so many combinations, we can&rsquo;t keep a sample of every one. We send the colour on a tile we have here, which may be a different shape from the one you chose, and we&rsquo;ll let you know before anything is posted.</p>
   <ol class="steps"><li><b>1</b>Pick your colours and finish</li><li><b>2</b>Tell us the shape you have in mind, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
+  <div class="sf-sticky">
   <div class="tabs" id="fams" role="group" aria-label="Finish"></div>
+  <div class="sf-strip" id="sfStrip" hidden><span id="sfStripCnt"></span><a href="#" id="sfStripNext">Next<span class="sf-long">: review and send</span> &rarr;</a></div>
+  </div>
   <p class="count" id="count"></p>
   <div class="grid" id="col"></div>
   <p class="note">Clay colours vary from tile to tile and batch to batch, and screens show colour differently. Your sample is the final check. Questions? Call 09 360 2638 or email sales@middleearthtiles.co.nz.</p>
 </div>
 
-<div class="bar" id="bar">
-  <div class="mini" id="mini"></div>
-  <div><span id="cnt"></span> <button class="btn" id="go" type="button">Request my samples</button></div>
+<div class="bar sf-bar" id="bar" role="region" aria-label="Your samples">
+  <div class="sf-left"><div class="mini" id="mini"></div><div class="sf-txt"><b id="cnt"></b><small>Saved on this device, so you can look around and come back.</small></div></div>
+  <button class="sf-next" id="go" type="button">Next: review and send &rarr;</button>
 </div>
+<div class="sf-toast" id="sfToast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="ov" role="dialog" aria-modal="true">
   <div class="panel">
     <div id="step1">
+      <div class="sf-top"><button type="button" id="back2">&larr; Keep browsing</button><a class="sf-photos" href="#">Look at the photos again</a></div>
       <h2>Your samples</h2>
       <div id="picks"></div>
       <h2>Your sample guide</h2>
@@ -119,8 +125,9 @@
       </form>
       <div class="row">
         <button class="btn" id="send" type="button">Send my request</button>
-        <button class="btn secondary" id="back" type="button">Back to the colours</button>
+        <button class="btn sf-keep" id="back" type="button">Keep browsing</button>
       </div>
+      <p class="sf-saved">Your choices stay saved on this device for 14 days. <a class="sf-photos" href="#">Look at the photos again</a></p>
       <p class="msg" id="msg"></p>
     </div>
     <div class="done" id="done" hidden>
@@ -131,6 +138,7 @@
   </div>
 </div>
 
+<script src="../sample-flow.js?v=1"></script>
 <script>
 var DATA = {"colours":[{"id":"ct-kaolin-u","name":"Kaolin","slug":"kaolin","family":"Unglazed","group":"Natural clays","hex":"#eddcc2"},{"id":"ct-kaolin-g","name":"Kaolin","slug":"kaolin","family":"Clear glazed","group":"Natural clays","hex":"#dac7a7"},{"id":"ct-laterite-u","name":"Laterite","slug":"laterite","family":"Unglazed","group":"Natural clays","hex":"#976540"},{"id":"ct-laterite-g","name":"Laterite","slug":"laterite","family":"Clear glazed","group":"Natural clays","hex":"#9c6032"},{"id":"ct-terracotta-u","name":"Terracotta","slug":"terracotta","family":"Unglazed","group":"Natural clays","hex":"#db7348"},{"id":"ct-terracotta-g","name":"Terracotta","slug":"terracotta","family":"Clear glazed","group":"Natural clays","hex":"#7e2411"},{"id":"ct-granite-u","name":"Granite","slug":"granite","family":"Unglazed","group":"Coloured clays","hex":"#a99787"},{"id":"ct-granite-g","name":"Granite","slug":"granite","family":"Clear glazed","group":"Coloured clays","hex":"#8f6747"},{"id":"ct-sandstone-u","name":"Sandstone","slug":"sandstone","family":"Unglazed","group":"Coloured clays","hex":"#deb59e"},{"id":"ct-sandstone-g","name":"Sandstone","slug":"sandstone","family":"Clear glazed","group":"Coloured clays","hex":"#a66e54"},{"id":"ct-light-pink-u","name":"Light Pink","slug":"light-pink","family":"Unglazed","group":"Coloured clays","hex":"#d6ac9e"},{"id":"ct-light-pink-g","name":"Light Pink","slug":"light-pink","family":"Clear glazed","group":"Coloured clays","hex":"#ab7160"},{"id":"ct-brown-u","name":"Brown","slug":"brown","family":"Unglazed","group":"Coloured clays","hex":"#948986"},{"id":"ct-brown-g","name":"Brown","slug":"brown","family":"Clear glazed","group":"Coloured clays","hex":"#6a5545"},{"id":"ct-light-green-u","name":"Light Green","slug":"light-green","family":"Unglazed","group":"Coloured clays","hex":"#bbbfa7"},{"id":"ct-light-green-g","name":"Light Green","slug":"light-green","family":"Clear glazed","group":"Coloured clays","hex":"#6d6949"},{"id":"ct-light-yellow-u","name":"Light Yellow","slug":"light-yellow","family":"Unglazed","group":"Coloured clays","hex":"#edd5ad"},{"id":"ct-light-yellow-g","name":"Light Yellow","slug":"light-yellow","family":"Clear glazed","group":"Coloured clays","hex":"#b79664"},{"id":"ct-light-grey-u","name":"Light Grey","slug":"light-grey","family":"Unglazed","group":"Coloured clays","hex":"#c0bcb1"},{"id":"ct-light-grey-g","name":"Light Grey","slug":"light-grey","family":"Clear glazed","group":"Coloured clays","hex":"#93826e"},{"id":"ct-light-purple-u","name":"Light Purple","slug":"light-purple","family":"Unglazed","group":"Coloured clays","hex":"#e9d1c9"},{"id":"ct-light-purple-g","name":"Light Purple","slug":"light-purple","family":"Clear glazed","group":"Coloured clays","hex":"#b1988b"},{"id":"ct-light-blue-u","name":"Light Blue","slug":"light-blue","family":"Unglazed","group":"Coloured clays","hex":"#d6dbcc"},{"id":"ct-light-blue-g","name":"Light Blue","slug":"light-blue","family":"Clear glazed","group":"Coloured clays","hex":"#9ab4a8"},{"id":"ct-cocoa-u","name":"Cocoa","slug":"cocoa","family":"Unglazed","group":"Coloured clays","hex":"#a37c65"},{"id":"ct-pale-blue-u","name":"Pale Blue","slug":"pale-blue","family":"Unglazed","group":"Coloured clays","hex":"#9ab2b2"},{"id":"ct-pale-blue-g","name":"Pale Blue","slug":"pale-blue","family":"Clear glazed","group":"Coloured clays","hex":"#4f6478"},{"id":"ct-light-black-u","name":"Light Black","slug":"light-black","family":"Unglazed","group":"Coloured clays","hex":"#7e7976"},{"id":"ct-light-black-g","name":"Light Black","slug":"light-black","family":"Clear glazed","group":"Coloured clays","hex":"#3e3933"}],"shapes":[{"code":"LT-411","kind":"square","label":"Square 25x25 mm","w":25,"h":25},{"code":"LT-422","kind":"square","label":"Square 50x50 mm","w":50,"h":50},{"code":"LT-433","kind":"square","label":"Square 75x75 mm","w":75,"h":75},{"code":"LT-444","kind":"square","label":"Square 100x100 mm","w":100,"h":100},{"code":"LT-455","kind":"square","label":"Square 125x125 mm","w":125,"h":125},{"code":"LT-466","kind":"square","label":"Square 150x150 mm","w":150,"h":150},{"code":"LT-477","kind":"square","label":"Square 175x175 mm","w":175,"h":175},{"code":"LT-488","kind":"square","label":"Square 200x200 mm","w":200,"h":200},{"code":"LT-412","kind":"rect","label":"Rectangle 50x25 mm","w":50,"h":25},{"code":"LT-414","kind":"rect","label":"Rectangle 100x25 mm","w":100,"h":25},{"code":"LT-424","kind":"rect","label":"Rectangle 100x50 mm","w":100,"h":50},{"code":"LT-426","kind":"rect","label":"Rectangle 150x50 mm","w":150,"h":50},{"code":"LT-428","kind":"rect","label":"Rectangle 200x50 mm","w":200,"h":50},{"code":"LT-436","kind":"rect","label":"Rectangle 150x75 mm","w":150,"h":75},{"code":"LT-438","kind":"rect","label":"Rectangle 200x75 mm","w":200,"h":75},{"code":"LT-448","kind":"rect","label":"Rectangle 200x100 mm","w":200,"h":100},{"code":"LT-4812","kind":"rect","label":"Rectangle 300x200 mm","w":300,"h":200},{"code":"LT-322","kind":"triangle","label":"Triangle 50 mm","w":50,"h":50},{"code":"LT-333","kind":"triangle","label":"Triangle 75 mm","w":75,"h":75},{"code":"LT-344","kind":"triangle","label":"Triangle 100 mm","w":100,"h":100},{"code":"LT-366","kind":"triangle","label":"Triangle 150 mm","w":150,"h":150},{"code":"LT-388","kind":"triangle","label":"Triangle 200 mm","w":200,"h":200},{"code":"LT-8621","kind":"octagon_dot","label":"Octagon with corner insert 150 mm","w":150,"h":150},{"code":"LT-8821","kind":"octagon_dot","label":"Octagon with corner insert 200 mm","w":200,"h":200},{"code":"LT-8624","kind":"octagon","label":"Octagon 150 mm","w":150,"h":150},{"code":"LT-8824","kind":"octagon","label":"Octagon 200 mm","w":200,"h":200},{"code":"LT-606","kind":"hexagon","label":"Hexagon 150 mm","w":150,"h":150},{"code":"LT-605","kind":"hexagon","label":"Hexagon 125 mm","w":125,"h":125},{"code":"LT-604","kind":"hexagon","label":"Hexagon 100 mm","w":100,"h":100},{"code":"LT-600","kind":"hexagon_long","label":"Long hexagon 150x75 mm","w":150,"h":75},{"code":"LT-011","kind":"circle","label":"Circle 25 mm","w":25,"h":25},{"code":"LT-022","kind":"circle","label":"Circle 50 mm","w":50,"h":50},{"code":"LT-033","kind":"circle","label":"Circle 75 mm","w":75,"h":75},{"code":"LT-F01","kind":"fish","label":"Fishscale 150x160 mm","w":150,"h":160},{"code":"LT-H01","kind":"special","label":"Bow tie 150 mm","w":150,"h":150},{"code":"LT-B01","kind":"diamond","label":"Diamond 50 mm","w":50,"h":50},{"code":"LT-F02","kind":"fish","label":"Fishscale 75x80 mm","w":75,"h":80},{"code":"LT-C41","kind":"special","label":"Tapered 100 mm","w":100,"h":100},{"code":"LT-C42","kind":"special","label":"Fan 100 mm","w":100,"h":100},{"code":"LT-426L","kind":"special","label":"Chevron end left 150x50 mm","w":150,"h":50},{"code":"LT-426M","kind":"special","label":"Chevron middle 150x50 mm","w":150,"h":50},{"code":"LT-426R","kind":"special","label":"Chevron end right 150x50 mm","w":150,"h":50}],"img_base":"https://rlmet.github.io/sonite-colours/coloured-terracotta/sw/"};
 (function(){
@@ -139,6 +147,8 @@ var DATA = {"colours":[{"id":"ct-kaolin-u","name":"Kaolin","slug":"kaolin","fami
   var API=(Q.get("api")||"https://web-production-d7c2c.up.railway.app").replace(/\/+$/,"");
   function $(id){return document.getElementById(id);}
   var picked=[]; // {id,shape}
+  var SF=SampleFlow({key:"coloured-terracotta",max:MAX,photos:"",onNext:function(){openOv();}});
+  function save(){SF.save(picked,!picked.length);}
   var byId={}; DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
   var FAMS=["Unglazed","Clear glazed"];
   var fam="";
@@ -184,32 +194,35 @@ var DATA = {"colours":[{"id":"ct-kaolin-u","name":"Kaolin","slug":"kaolin","fami
   function toggle(id){
     var i=idx(id);
     if(i>=0)picked.splice(i,1);
-    else{ if(picked.length>=MAX){alert("That is as many samples as we can send in one request. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
-    refresh();
+    else{ if(picked.length>=MAX){SF.toast("That is as many samples as we can send in one request. Remove one to add another, or tap <b>Next</b>.");return;} picked.push({id:id,shape:""}); }
+    refresh(true);
   }
-  function refresh(){
+  function refresh(byUser){
     document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
     $("bar").classList.toggle("on",picked.length>0);
-    $("cnt").textContent=picked.length+" chosen";
+    save(); SF.update(picked.length,{userAction:byUser});
     var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var s=document.createElement("span"); thumb(byId[p.id],s); m.appendChild(s);});
   }
+  // picks saved on this device come back ticked
+  (SF.load()||[]).forEach(function(p){if(p&&(byId[p.id])&&idx(p.id)<0&&picked.length<MAX)picked.push(p);});
+  refresh();
   function renderPicks(){
     var box=$("picks"); box.innerHTML="";
     picked.forEach(function(p){
       var e=byId[p.id], r=document.createElement("div"); r.className="pick";
-      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove">&times;</button>';
+      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove this sample" title="Remove">&times;</button>';
       thumb(e,r.querySelector(".th")); r.querySelector("b").textContent=title(e); r.querySelector("small").textContent=sub(e);
       var sel=document.createElement("select"); sel.innerHTML='<option value="">Shape you have in mind (optional)</option>';
       DATA.shapes.forEach(function(s){var o=document.createElement("option"); o.value=s.code; o.textContent=s.label; if(p.shape===s.code)o.selected=true; sel.appendChild(o);});
       var dr=document.createElement("span"); dr.className="shp";
       function drawSel(){var s=null; DATA.shapes.forEach(function(x){if(x.code===p.shape)s=x;}); dr.innerHTML=s?svg(s,e.o.hex):"";}
-      sel.onchange=function(){p.shape=sel.value; drawSel(); renderGuide();};
+      sel.onchange=function(){p.shape=sel.value; save(); drawSel(); renderGuide();};
       r.children[1].appendChild(sel); r.children[1].appendChild(dr); drawSel();
       r.querySelector(".x").onclick=function(){toggle(p.id); if(!picked.length){closeOv();return;} renderPicks(); renderGuide();};
       box.appendChild(r);
     });
   }
-  var pre=Q.get("pick"); if(pre&&byId[pre]){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
+  var pre=Q.get("pick"); if(pre&&byId[pre]&&idx(pre)<0&&picked.length<MAX){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
   var guideTimer=null;
   function payloadPicks(){return picked.map(function(p){return {id:p.id,shape:p.shape};});}
   function renderGuide(){
@@ -225,7 +238,7 @@ var DATA = {"colours":[{"id":"ct-kaolin-u","name":"Kaolin","slug":"kaolin","fami
   function openFull(u){var o=document.createElement("div"); o.className="fullguide"; o.innerHTML='<div class="fgbar"><button type="button" class="btn">Close</button></div><img alt="Your sample guide, full size">'; o.querySelector("img").src=u; o.querySelector("button").onclick=function(){o.parentNode.removeChild(o);}; document.body.appendChild(o);}
   function openOv(){ $("step1").hidden=false; $("done").hidden=true; $("msg").textContent=""; renderPicks(); renderGuide(); $("ov").classList.add("on"); $("ov").scrollTop=0; }
   function closeOv(){ $("ov").classList.remove("on"); }
-  $("go").onclick=openOv; $("back").onclick=closeOv;
+  $("back").onclick=closeOv; $("back2").onclick=closeOv;
   $("close").onclick=function(){picked=[]; refresh(); closeOv(); document.getElementById("sform").reset();};
   $("send").onclick=function(){
     var f=$("sform"), d={}; new FormData(f).forEach(function(v,k){d[k]=v;});
@@ -240,6 +253,7 @@ var DATA = {"colours":[{"id":"ct-kaolin-u","name":"Kaolin","slug":"kaolin","fami
         $("send").disabled=false;
         if(!x.ok||!x.j.ok){ $("msg").textContent=(x.j&&x.j.error)||("Something went wrong. Please email "+EMAIL+"."); return; }
         $("step1").hidden=true; $("done").hidden=false;
+        picked=[]; refresh(); SF.clear();
         $("doneText").textContent=x.j.sent===false?"We have your request and will be in touch shortly. Your confirmation email may take a little longer than usual.":"We have emailed you a copy with your sample guide. We will be in touch shortly to confirm when your samples are on their way.";
       })
       .catch(function(){ $("send").disabled=false; $("msg").textContent="We could not send that just now. Please try again, or email "+EMAIL+"."; });

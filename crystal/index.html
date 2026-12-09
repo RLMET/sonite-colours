@@ -78,26 +78,32 @@
   .shp svg{width:100%;height:100%}
   #fams{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 </style>
+<link rel="stylesheet" href="../sample-flow.css?v=1">
 </head>
 <body>
 <div class="wrap">
   <h1>Order Crystal Range samples</h1>
   <p class="intro">Crackle-glazed ceramic tiles from Lampang, northern Thailand, in 32 colours. We send the colour on a tile we have here, which may be a different size from the one you chose, and we&rsquo;ll let you know before anything is posted.</p>
   <ol class="steps"><li><b>1</b>Pick your colours</li><li><b>2</b>Tell us the size you have in mind, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
+  <div class="sf-sticky">
   <div class="tabs" id="fams" role="group" aria-label="Colour"></div>
+  <div class="sf-strip" id="sfStrip" hidden><span id="sfStripCnt"></span><a href="#" id="sfStripNext">Next<span class="sf-long">: review and send</span> &rarr;</a></div>
+  </div>
   <p class="count" id="count"></p>
   <div class="grid" id="col"></div>
   <p class="note">Crackle glazes vary from tile to tile and from batch to batch, and screens show colour differently. Your sample is the final check. Questions? Call 09 360 2638 or email sales@middleearthtiles.co.nz.</p>
 </div>
 
-<div class="bar" id="bar">
-  <div class="mini" id="mini"></div>
-  <div><span id="cnt"></span> <button class="btn" id="go" type="button">Request my samples</button></div>
+<div class="bar sf-bar" id="bar" role="region" aria-label="Your samples">
+  <div class="sf-left"><div class="mini" id="mini"></div><div class="sf-txt"><b id="cnt"></b><small>Saved on this device, so you can look around and come back.</small></div></div>
+  <button class="sf-next" id="go" type="button">Next: review and send &rarr;</button>
 </div>
+<div class="sf-toast" id="sfToast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="ov" role="dialog" aria-modal="true">
   <div class="panel">
     <div id="step1">
+      <div class="sf-top"><button type="button" id="back2">&larr; Keep browsing</button><a class="sf-photos" href="#">Look at the photos again</a></div>
       <h2>Your samples</h2>
       <div id="picks"></div>
       <h2>Your sample guide</h2>
@@ -119,8 +125,9 @@
       </form>
       <div class="row">
         <button class="btn" id="send" type="button">Send my request</button>
-        <button class="btn secondary" id="back" type="button">Back to the colours</button>
+        <button class="btn sf-keep" id="back" type="button">Keep browsing</button>
       </div>
+      <p class="sf-saved">Your choices stay saved on this device for 14 days. <a class="sf-photos" href="#">Look at the photos again</a></p>
       <p class="msg" id="msg"></p>
     </div>
     <div class="done" id="done" hidden>
@@ -131,6 +138,7 @@
   </div>
 </div>
 
+<script src="../sample-flow.js?v=1"></script>
 <script>
 var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman Blue", "family": "Blue", "hex": "#18294c", "spp": "R-Andaman Blue"}, {"id": "crystal-deep-andaman", "name": "Crystal Deep Andaman", "family": "Blue", "hex": "#1b1d2c", "spp": "R-Deep Andaman"}, {"id": "crystal-night-blue", "name": "Crystal Night Blue", "family": "Blue", "hex": "#154f8e", "spp": "R-Night Blue"}, {"id": "crystal-indigo-blue", "name": "Crystal Indigo Blue", "family": "Blue", "hex": "#103763", "spp": "R-Indigo Blue"}, {"id": "crystal-royal-blue", "name": "Crystal Royal Blue", "family": "Blue", "hex": "#193585", "spp": "R-Royal Blue"}, {"id": "crystal-ocean-blue", "name": "Crystal Ocean Blue", "family": "Blue", "hex": "#0f2941", "spp": "R-Ocean Blue"}, {"id": "crystal-oriental-blue", "name": "Crystal Oriental Blue", "family": "Blue", "hex": "#0d3e4d", "spp": "R-Oriental Blue"}, {"id": "crystal-aquamarine", "name": "Crystal Aquamarine", "family": "Aqua and turquoise", "hex": "#2689a1", "spp": "R-Aquamarine"}, {"id": "crystal-blue", "name": "Crystal Blue", "family": "Aqua and turquoise", "hex": "#157888", "spp": "R-Crystal Blue"}, {"id": "crystal-sky-blue", "name": "Crystal Sky Blue", "family": "Aqua and turquoise", "hex": "#0d475d", "spp": "R-Sky Blue"}, {"id": "crystal-opal", "name": "Crystal Opal", "family": "Aqua and turquoise", "hex": "#136889", "spp": "R-Opal"}, {"id": "crystal-turquoise-blue", "name": "Crystal Turquoise Blue", "family": "Aqua and turquoise", "hex": "#0d4e5c", "spp": "R-Turquoise Blue"}, {"id": "crystal-prueksa", "name": "Crystal Prueksa", "family": "Aqua and turquoise", "hex": "#1d8887", "spp": "R-Prueksa"}, {"id": "crystal-sweet-blue", "name": "Crystal Sweet Blue", "family": "Aqua and turquoise", "hex": "#168189", "spp": "R-Sweet Blue"}, {"id": "crystal-light-blue", "name": "Crystal Light Blue", "family": "Aqua and turquoise", "hex": "#2796a1", "spp": "R-Light Blue"}, {"id": "crystal-turquoise-green", "name": "Crystal Turquoise Green", "family": "Green", "hex": "#0e5058", "spp": "R-Turquoise Green"}, {"id": "crystal-copper-green", "name": "Crystal Copper Green", "family": "Green", "hex": "#0f362c", "spp": "R-Copper Green"}, {"id": "crystal-pine-green", "name": "Crystal Pine Green", "family": "Green", "hex": "#152b18", "spp": "R-Pine Green"}, {"id": "crystal-black-crow-green", "name": "Crystal Black Crow Green", "family": "Green", "hex": "#224d2b", "spp": "R-Black Crow Green"}, {"id": "crystal-dusk-green", "name": "Crystal Dusk Green", "family": "Green", "hex": "#467d4b", "spp": "R-Dusk Green"}, {"id": "crystal-gentle-green", "name": "Crystal Gentle Green", "family": "Green", "hex": "#3c9a94", "spp": "R-Gentle Green"}, {"id": "crystal-pastel-green", "name": "Crystal Pastel Green", "family": "Green", "hex": "#486d2c", "spp": "R-Pastel Green"}, {"id": "crystal-summer-green", "name": "Crystal Summer Green", "family": "Green", "hex": "#9aa270", "spp": "R-Summer Green"}, {"id": "crystal-glossy-green", "name": "Crystal Glossy Green", "family": "Green", "hex": "#bab9a3", "spp": "R-Glossy Green"}, {"id": "crystal-lemon-green", "name": "Crystal Lemon Green", "family": "Green", "hex": "#65782f", "spp": "R-Lemon Green"}, {"id": "crystal-ivory", "name": "Crystal Ivory", "family": "Ivory and grey", "hex": "#c8bea2", "spp": "R-Ivory"}, {"id": "crystal-silky-grey", "name": "Crystal Silky Grey", "family": "Ivory and grey", "hex": "#817e73", "spp": "R-Silky Grey"}, {"id": "crystal-grey", "name": "Crystal Grey", "family": "Ivory and grey", "hex": "#464746", "spp": "R-Grey"}, {"id": "crystal-grey-3", "name": "Crystal Grey 3", "family": "Ivory and grey", "hex": "#2c2e35", "spp": "R-Grey#3"}, {"id": "crystal-pink", "name": "Crystal Pink", "family": "Pink, yellow and brown", "hex": "#8e543c", "spp": "R-Pink"}, {"id": "crystal-golden-yellow", "name": "Crystal Golden Yellow", "family": "Pink, yellow and brown", "hex": "#92691f", "spp": "R-Golden Yellow"}, {"id": "crystal-golden-brown", "name": "Crystal Golden Brown", "family": "Pink, yellow and brown", "hex": "#6a270f", "spp": "R-Golden Brown"}], "shapes": [{"code": "SPP-15025", "kind": "square", "label": "Rectangle 150x25 mm", "w": 150, "h": 25}, {"code": "SPP-15075", "kind": "square", "label": "Rectangle 150x75 mm", "w": 150, "h": 75}, {"code": "SPP-100", "kind": "square", "label": "Square 100x100 mm", "w": 100, "h": 100}, {"code": "SPP-150", "kind": "square", "label": "Square 150x150 mm", "w": 150, "h": 150}], "img_base": "https://rlmet.github.io/sonite-colours/crystal/swl/"};
 (function(){
@@ -139,6 +147,8 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
   var API=(Q.get("api")||"https://web-production-d7c2c.up.railway.app").replace(/\/+$/,"");
   function $(id){return document.getElementById(id);}
   var picked=[]; // {id,shape}
+  var SF=SampleFlow({key:"crystal",max:MAX,photos:"",onNext:function(){openOv();}});
+  function save(){SF.save(picked,!picked.length);}
   var byId={}; DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
   var FAMS=["Blue", "Aqua and turquoise", "Green", "Ivory and grey", "Pink, yellow and brown"];
   var fam="";
@@ -184,32 +194,35 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
   function toggle(id){
     var i=idx(id);
     if(i>=0)picked.splice(i,1);
-    else{ if(picked.length>=MAX){alert("That is as many samples as we can send in one request. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
-    refresh();
+    else{ if(picked.length>=MAX){SF.toast("That is as many samples as we can send in one request. Remove one to add another, or tap <b>Next</b>.");return;} picked.push({id:id,shape:""}); }
+    refresh(true);
   }
-  function refresh(){
+  function refresh(byUser){
     document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
     $("bar").classList.toggle("on",picked.length>0);
-    $("cnt").textContent=picked.length+" chosen";
+    save(); SF.update(picked.length,{userAction:byUser});
     var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var s=document.createElement("span"); thumb(byId[p.id],s); m.appendChild(s);});
   }
+  // picks saved on this device come back ticked
+  (SF.load()||[]).forEach(function(p){if(p&&(byId[p.id])&&idx(p.id)<0&&picked.length<MAX)picked.push(p);});
+  refresh();
   function renderPicks(){
     var box=$("picks"); box.innerHTML="";
     picked.forEach(function(p){
       var e=byId[p.id], r=document.createElement("div"); r.className="pick";
-      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove">&times;</button>';
+      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove this sample" title="Remove">&times;</button>';
       thumb(e,r.querySelector(".th")); r.querySelector("b").textContent=title(e); r.querySelector("small").textContent=sub(e);
       var sel=document.createElement("select"); sel.innerHTML='<option value="">Size you have in mind (optional)</option>';
       DATA.shapes.forEach(function(s){var o=document.createElement("option"); o.value=s.code; o.textContent=s.label; if(p.shape===s.code)o.selected=true; sel.appendChild(o);});
       var dr=document.createElement("span"); dr.className="shp";
       function drawSel(){var s=null; DATA.shapes.forEach(function(x){if(x.code===p.shape)s=x;}); dr.innerHTML=s?svg(s,e.o.hex):"";}
-      sel.onchange=function(){p.shape=sel.value; drawSel(); renderGuide();};
+      sel.onchange=function(){p.shape=sel.value; save(); drawSel(); renderGuide();};
       r.children[1].appendChild(sel); r.children[1].appendChild(dr); drawSel();
       r.querySelector(".x").onclick=function(){toggle(p.id); if(!picked.length){closeOv();return;} renderPicks(); renderGuide();};
       box.appendChild(r);
     });
   }
-  var pre=Q.get("pick"); if(pre&&byId[pre]){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
+  var pre=Q.get("pick"); if(pre&&byId[pre]&&idx(pre)<0&&picked.length<MAX){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
   var guideTimer=null;
   function payloadPicks(){return picked.map(function(p){return {id:p.id,shape:p.shape};});}
   function renderGuide(){
@@ -225,7 +238,7 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
   function openFull(u){var o=document.createElement("div"); o.className="fullguide"; o.innerHTML='<div class="fgbar"><button type="button" class="btn">Close</button></div><img alt="Your sample guide, full size">'; o.querySelector("img").src=u; o.querySelector("button").onclick=function(){o.parentNode.removeChild(o);}; document.body.appendChild(o);}
   function openOv(){ $("step1").hidden=false; $("done").hidden=true; $("msg").textContent=""; renderPicks(); renderGuide(); $("ov").classList.add("on"); $("ov").scrollTop=0; }
   function closeOv(){ $("ov").classList.remove("on"); }
-  $("go").onclick=openOv; $("back").onclick=closeOv;
+  $("back").onclick=closeOv; $("back2").onclick=closeOv;
   $("close").onclick=function(){picked=[]; refresh(); closeOv(); document.getElementById("sform").reset();};
   $("send").onclick=function(){
     var f=$("sform"), d={}; new FormData(f).forEach(function(v,k){d[k]=v;});
@@ -240,6 +253,7 @@ var DATA = {"colours": [{"id": "crystal-andaman-blue", "name": "Crystal Andaman 
         $("send").disabled=false;
         if(!x.ok||!x.j.ok){ $("msg").textContent=(x.j&&x.j.error)||("Something went wrong. Please email "+EMAIL+"."); return; }
         $("step1").hidden=true; $("done").hidden=false;
+        picked=[]; refresh(); SF.clear();
         $("doneText").textContent=x.j.sent===false?"We have your request and will be in touch shortly. Your confirmation email may take a little longer than usual.":"We have emailed you a copy with your sample guide. We will be in touch shortly to confirm when your samples are on their way.";
       })
       .catch(function(){ $("send").disabled=false; $("msg").textContent="We could not send that just now. Please try again, or email "+EMAIL+"."; });

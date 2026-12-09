@@ -69,6 +69,7 @@
   .fullguide img{width:100%;max-width:1400px;display:block;margin:0 auto}
   @media(max-width:620px){.form{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
+<link rel="stylesheet" href="../sample-flow.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -76,10 +77,13 @@
   <p class="intro">Choose your samples and we post them to you anywhere in New Zealand.</p>
   <ol class="steps"><li><b>1</b>Pick your samples</li><li><b>2</b>See your sample guide</li><li><b>3</b>Tell us where to send them</li></ol>
 
+  <div class="sf-sticky">
   <div class="tabs" role="tablist">
     <button class="chip" data-sec="bpk" aria-pressed="true">Natural terracotta</button>
     <button class="chip" data-sec="col" aria-pressed="false">Laterite and coloured clay</button>
     <button class="chip" data-sec="rel" aria-pressed="false">Relief wall tiles</button>
+  </div>
+  <div class="sf-strip" id="sfStrip" hidden><span id="sfStripCnt"></span><a href="#" id="sfStripNext">Next<span class="sf-long">: review and send</span> &rarr;</a></div>
   </div>
 
   <div class="sec on" id="sec-bpk">
@@ -97,14 +101,16 @@
   <p class="note">Natural clay varies from tile to tile, and from batch to batch. Your sample shows the character of the tile rather than an exact match to every piece. Questions? Call 09 360 2638 or email sales@middleearthtiles.co.nz.</p>
 </div>
 
-<div class="bar" id="bar">
-  <div class="mini" id="mini"></div>
-  <div><span id="cnt"></span> <button class="btn" id="go" type="button">Request my samples</button></div>
+<div class="bar sf-bar" id="bar" role="region" aria-label="Your samples">
+  <div class="sf-left"><div class="mini" id="mini"></div><div class="sf-txt"><b id="cnt"></b><small>Saved on this device, so you can look around and come back.</small></div></div>
+  <button class="sf-next" id="go" type="button">Next: review and send &rarr;</button>
 </div>
+<div class="sf-toast" id="sfToast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="ov" role="dialog" aria-modal="true">
   <div class="panel">
     <div id="step1">
+      <div class="sf-top"><button type="button" id="back2">&larr; Keep browsing</button><a class="sf-photos" href="#">Look at the photos again</a></div>
       <h2>Your samples</h2>
       <div id="picks"></div>
       <h2>Your sample guide</h2>
@@ -126,8 +132,9 @@
       </form>
       <div class="row">
         <button class="btn" id="send" type="button">Send my request</button>
-        <button class="btn secondary" id="back" type="button">Back to the tiles</button>
+        <button class="btn sf-keep" id="back" type="button">Keep browsing</button>
       </div>
+      <p class="sf-saved">Your choices stay saved on this device for 14 days. <a class="sf-photos" href="#">Look at the photos again</a></p>
       <p class="msg" id="msg"></p>
     </div>
     <div class="done" id="done" hidden>
@@ -138,6 +145,7 @@
   </div>
 </div>
 
+<script src="../sample-flow.js?v=1"></script>
 <script>
 var DATA = {"colours":[{"id":"col-brown","name":"Brown","img":"https://pictures.rs-cdn.com/CF-a3242004-15e0-42f9-9f8a-a737c52854d0/fit=cover,gravity=auto,width=480,height=480/decd20593d6f06075a86277ebfb5a3eb.jpg"},{"id":"col-cocoa","name":"Cocoa","img":"https://pictures.rs-cdn.com/CF-a3242005-26fa-462a-b635-ad74a8a1db63/fit=cover,gravity=auto,width=480,height=480/ae961c1431a25780be12afb9e7d92956.jpg"},{"id":"col-granite","name":"Granite","img":"https://pictures.rs-cdn.com/CF-a3242006-1061-4233-8ceb-a16c81684909/fit=cover,gravity=auto,width=480,height=480/92351274b9e5d5f20135b29af069422c.jpg"},{"id":"col-kaolin","name":"Kaolin","img":"https://pictures.rs-cdn.com/CF-a3242007-5d4d-48aa-8bfa-9fbb13a6919d/fit=cover,gravity=auto,width=480,height=480/0d34a765358227cdb6506588bc4aa354.jpg"},{"id":"col-laterite","name":"Laterite","img":"https://pictures.rs-cdn.com/CF-a3242008-7b77-41b9-abb2-7bcd7ea7cd9f/fit=cover,gravity=auto,width=480,height=480/8f7d593af5f65e047f06f67bdeb50977.jpg"},{"id":"col-light-black","name":"Light Black","img":"https://pictures.rs-cdn.com/CF-a3242009-7431-45ad-b883-77038ca31923/fit=cover,gravity=auto,width=480,height=480/922ab3b7d3d96b3f3d01c204dd1dbcb0.jpg"},{"id":"col-light-blue","name":"Light Blue","img":"https://pictures.rs-cdn.com/CF-a324200a-6020-4a10-ac42-16a36291120c/fit=cover,gravity=auto,width=480,height=480/afc584c219fc7032f15f6d86f94ee5c5.jpg"},{"id":"col-light-grey","name":"Light Grey","img":"https://pictures.rs-cdn.com/CF-a324200b-4120-4b8d-8d35-dd0b21e70f95/fit=cover,gravity=auto,width=480,height=480/838a00b8ed70e9bb27e8f9aa28345a38.jpg"},{"id":"col-light-green","name":"Light Green","img":"https://pictures.rs-cdn.com/CF-a324200c-47d9-456f-8caf-ab0ca729efb8/fit=cover,gravity=auto,width=480,height=480/a7db7019ab2641c900566329b18c287b.jpg"},{"id":"col-light-pink","name":"Light Pink","img":"https://pictures.rs-cdn.com/CF-a324200d-4f44-4c44-a7f5-b5a678f6fae1/fit=cover,gravity=auto,width=480,height=480/ceeffb06901387bacbb59c9983a95945.jpg"},{"id":"col-light-purple","name":"Light Purple","img":"https://pictures.rs-cdn.com/CF-a324200e-5249-4377-bee9-cf49446ef48c/fit=cover,gravity=auto,width=480,height=480/e1aec946bedd95d52c83a48a8bd569a7.jpg"},{"id":"col-light-yellow","name":"Light Yellow","img":"https://pictures.rs-cdn.com/CF-a324200f-ae06-445c-943c-92063be2a62a/fit=cover,gravity=auto,width=480,height=480/0a2710dd9ffe460fd50565a70db42746.jpg"},{"id":"col-pale-blue","name":"Pale Blue","img":"https://pictures.rs-cdn.com/CF-a3242010-b7e7-493e-b13b-83e17c239504/fit=cover,gravity=auto,width=480,height=480/0f6e54f7c916ada9c75a40bad9b47ba3.jpg"},{"id":"col-sandstone","name":"Sandstone","img":"https://pictures.rs-cdn.com/CF-a3242011-e73b-4d82-97bd-3eae829dfc1c/fit=cover,gravity=auto,width=480,height=480/1f3361c5a72052fd4ee5173c7529a992.jpg"},{"id":"col-terracotta","name":"Terracotta","img":"https://pictures.rs-cdn.com/CF-a3242012-faa3-4f95-ae1d-9cc8f003aa8f/fit=cover,gravity=auto,width=480,height=480/cafe8f7d1e62696a3aea7d42fef29945.jpg"}],"shapes":[{"code":"LT-411","kind":"square","label":"Square 25 x 25 mm","w":25,"h":25,"big":false},{"code":"LT-422","kind":"square","label":"Square 50 x 50 mm","w":50,"h":50,"big":false},{"code":"LT-433","kind":"square","label":"Square 75 x 75 mm","w":75,"h":75,"big":false},{"code":"LT-444","kind":"square","label":"Square 100 x 100 mm","w":100,"h":100,"big":false},{"code":"LT-455","kind":"square","label":"Square 125 x 125 mm","w":125,"h":125,"big":false},{"code":"LT-466","kind":"square","label":"Square 150 x 150 mm","w":150,"h":150,"big":false},{"code":"LT-477","kind":"square","label":"Square 175 x 175 mm","w":175,"h":175,"big":false},{"code":"LT-488","kind":"square","label":"Square 200 x 200 mm","w":200,"h":200,"big":false},{"code":"LT-41212","kind":"square","label":"Square 300 x 300 mm","w":300,"h":300,"big":true},{"code":"LT-412","kind":"rect","label":"Rectangle 50 x 25 mm","w":50,"h":25,"big":false},{"code":"LT-414","kind":"rect","label":"Rectangle 100 x 25 mm","w":100,"h":25,"big":false},{"code":"LT-424","kind":"rect","label":"Rectangle 100 x 50 mm","w":100,"h":50,"big":false},{"code":"LT-426","kind":"rect","label":"Rectangle 150 x 50 mm","w":150,"h":50,"big":false},{"code":"LT-428","kind":"rect","label":"Rectangle 200 x 50 mm","w":200,"h":50,"big":false},{"code":"LT-436","kind":"rect","label":"Rectangle 150 x 75 mm","w":150,"h":75,"big":false},{"code":"LT-438","kind":"rect","label":"Rectangle 200 x 75 mm","w":200,"h":75,"big":false},{"code":"LT-448","kind":"rect","label":"Rectangle 200 x 100 mm","w":200,"h":100,"big":false},{"code":"LT-4812","kind":"rect","label":"Rectangle 300 x 200 mm","w":300,"h":200,"big":true},{"code":"LT-322","kind":"triangle","label":"Triangle 50 mm","w":50,"h":50,"big":false},{"code":"LT-333","kind":"triangle","label":"Triangle 75 mm","w":75,"h":75,"big":false},{"code":"LT-344","kind":"triangle","label":"Triangle 100 mm","w":100,"h":100,"big":false},{"code":"LT-366","kind":"triangle","label":"Triangle 150 mm","w":150,"h":150,"big":false},{"code":"LT-388","kind":"triangle","label":"Triangle 200 mm","w":200,"h":200,"big":false},{"code":"LT-8621","kind":"octagon_dot","label":"Octagon with corner insert 150 mm","w":150,"h":150,"big":false},{"code":"LT-8821","kind":"octagon_dot","label":"Octagon with corner insert 200 mm","w":200,"h":200,"big":false},{"code":"LT-8624","kind":"octagon","label":"Octagon 150 mm","w":150,"h":150,"big":false},{"code":"LT-8824","kind":"octagon","label":"Octagon 200 mm","w":200,"h":200,"big":false},{"code":"LT-606","kind":"hexagon","label":"Hexagon 150 mm","w":150,"h":150,"big":false},{"code":"LT-605","kind":"hexagon","label":"Hexagon 125 mm","w":125,"h":125,"big":false},{"code":"LT-604","kind":"hexagon","label":"Hexagon 100 mm","w":100,"h":100,"big":false},{"code":"LT-600","kind":"hexagon_long","label":"Long hexagon 150 x 75 mm","w":150,"h":75,"big":false},{"code":"LT-011","kind":"circle","label":"Circle 25 mm","w":25,"h":25,"big":false},{"code":"LT-022","kind":"circle","label":"Circle 50 mm","w":50,"h":50,"big":false},{"code":"LT-033","kind":"circle","label":"Circle 75 mm","w":75,"h":75,"big":false},{"code":"LT-F01","kind":"special","label":"Proven\u00e7al 150 mm","w":150,"h":150,"big":false},{"code":"LT-H01","kind":"special","label":"Bow tie 150 mm","w":150,"h":150,"big":false},{"code":"LT-B01","kind":"diamond","label":"Diamond 50 mm","w":50,"h":50,"big":false},{"code":"LT-F02","kind":"special","label":"Proven\u00e7al insert 75 mm","w":75,"h":75,"big":false},{"code":"LT-C41","kind":"special","label":"Tapered 100 mm","w":100,"h":100,"big":false},{"code":"LT-C42","kind":"special","label":"Fan 100 mm","w":100,"h":100,"big":false},{"code":"LT-426L","kind":"special","label":"Chevron end left 150 x 50 mm","w":150,"h":50,"big":false},{"code":"LT-426M","kind":"special","label":"Chevron middle 150 x 50 mm","w":150,"h":50,"big":false},{"code":"LT-426R","kind":"special","label":"Chevron end right 150 x 50 mm","w":150,"h":50,"big":false}],"relief":[{"id":"rel-w32","code":"W 32","name":"Pyramid relief","img":"https://pictures.rs-cdn.com/CF-a3244f2e-b3a4-4d88-8baf-5a360794945c/fit=cover,gravity=auto,width=480,height=640/90d63b97874d635ceb7f36f99ed974ca.jpg"},{"id":"rel-w33","code":"W 33","name":"Large pyramid relief","img":"https://pictures.rs-cdn.com/CF-a3244f2f-e574-447e-a97e-daffad77cfa0/fit=cover,gravity=auto,width=480,height=640/1c49e151b1651303e3964df7e239b81a.jpg"},{"id":"rel-w34","code":"W 34","name":"Curved wave relief","img":"https://pictures.rs-cdn.com/CF-a3244f31-035b-4ce8-be64-d9a409aeed6d/fit=cover,gravity=auto,width=480,height=640/c958688ed4e0421158d234e8e46e888c.jpg"},{"id":"rel-w35","code":"W 35","name":"Sculpted curve relief","img":"https://pictures.rs-cdn.com/CF-a3244f32-bdf4-473b-91dc-04a837151594/fit=cover,gravity=auto,width=480,height=640/e30f4bae51681b516aff84bbe89e07b4.jpg"},{"id":"rel-w36","code":"W 36","name":"Circle and bar relief","img":"https://pictures.rs-cdn.com/CF-a3244f33-cb93-4ac2-b559-e45a62bda3f0/fit=cover,gravity=auto,width=480,height=640/2dd1430d65b3d21233d72f040e7cb0bc.jpg"},{"id":"rel-w38","code":"W 38","name":"Crescent relief","img":"https://pictures.rs-cdn.com/CF-a3244f35-498d-4e44-8a41-cc7c6f303905/fit=cover,gravity=auto,width=480,height=640/5b274c32bff4f28d932cc472201a7c1d.jpg"},{"id":"rel-w39","code":"W 39","name":"Lattice relief","img":"https://pictures.rs-cdn.com/CF-a3244f36-c4e9-4138-b4ae-f6d3cc223241/fit=cover,gravity=auto,width=480,height=640/a901f8a6f6e98c351350bf94ca2b6407.jpg"},{"id":"rel-w40","code":"W 40","name":"Ornate scroll relief","img":"https://pictures.rs-cdn.com/CF-a3244f38-38a1-4854-b6e3-8cf871a2e543/fit=cover,gravity=auto,width=480,height=640/f2172c0657d0170f3251c473adf5561e.jpg"},{"id":"rel-w41","code":"W 41","name":"Medallion relief","img":"https://pictures.rs-cdn.com/CF-a3244f39-4561-4929-908e-3fcc74265159/fit=cover,gravity=auto,width=480,height=640/d116dae5be66490e7ad4cd63aaf49bd5.jpg"},{"id":"rel-w42","code":"W 42","name":"Faceted relief","img":"https://pictures.rs-cdn.com/CF-a3244f3a-7825-4781-aeb9-513f9d3901cb/fit=cover,gravity=auto,width=480,height=640/850568657f039bb72cd20858566ea7b5.jpg"},{"id":"rel-w43","code":"W 43","name":"Concentric circle relief","img":"https://pictures.rs-cdn.com/CF-a3244f3b-9983-4985-b9ab-616b472d2f9a/fit=cover,gravity=auto,width=480,height=640/d9c07cda030694f42dc3fe85ecb9d37a.jpg"},{"id":"rel-w45","code":"W 45","name":"Floral relief","img":"https://pictures.rs-cdn.com/CF-a3244f3c-b769-46b7-b9ef-bf60793cc317/fit=cover,gravity=auto,width=480,height=640/ea5ebdf63b555f654887fe25e5d2d7ee.jpg"},{"id":"rel-w51","code":"W 51","name":"Diamond relief","img":"https://pictures.rs-cdn.com/CF-a3244f3d-e08c-4493-8048-74923f6968b5/fit=cover,gravity=auto,width=480,height=640/90c357bd0ca82bf56f843f72d133875d.jpg"},{"id":"rel-w52","code":"W 52","name":"Geometric relief","img":"https://pictures.rs-cdn.com/CF-a3244f3f-16bd-41e1-893b-89db2118b745/fit=cover,gravity=auto,width=480,height=640/379de4837242dd1cb1d19adb6725c888.jpg"},{"id":"rel-w53","code":"W 53","name":"Stepped bar relief","img":"https://pictures.rs-cdn.com/CF-a3244f40-aa1c-475d-8cc7-7ca05d1f5a9c/fit=cover,gravity=auto,width=480,height=640/a636ba5243f13309bef4c2c52a23db3f.jpg"},{"id":"rel-w54","code":"W 54","name":"Elongated hexagon relief","img":"https://pictures.rs-cdn.com/CF-a3244f41-d134-4cd3-a1ea-12f153ff2521/fit=cover,gravity=auto,width=480,height=640/25dc294f7695c4e9887b1d4141ef6301.jpg"},{"id":"rel-w55","code":"W 55","name":"Circle and arch relief","img":"https://pictures.rs-cdn.com/CF-a3244f43-53d7-4b8f-951f-8980d2801ad0/fit=cover,gravity=auto,width=480,height=640/9dceeba5a43227837f2acc9c1b0f31d6.jpg"},{"id":"rel-w56","code":"W 56","name":"Moulded strip relief","img":"https://pictures.rs-cdn.com/CF-a3244f44-8f45-4df2-80ed-c0a5316cfc22/fit=cover,gravity=auto,width=480,height=640/b63fe60a66be97cbf52389c389b800a9.jpg"}],"bpk":[{"id":"bpk-p-30030020","group":"Pavers","name":"Square paver","size":"300 x 300 x 20 mm","kind":"square","w":300,"h":300,"t":20,"note":"","cin7":"I-BPK-30030020-TER"},{"id":"bpk-p-30015020","group":"Pavers","name":"Rectangular paver","size":"300 x 150 x 20 mm","kind":"rect","w":300,"h":150,"t":20,"note":"","cin7":"I-BPK-30015020-TER"},{"id":"bpk-p-20020040","group":"Pavers","name":"Heavy square paver","size":"200 x 200 x 40 mm","kind":"square","w":200,"h":200,"t":40,"note":"","cin7":"BPK-P-20020040-TER"},{"id":"bpk-r-30010012","group":"Floor and wall tiles","name":"Long rectangle","size":"300 x 100 x 12 mm","kind":"rect","w":300,"h":100,"t":12,"note":"","cin7":"I-BPK-R-30010012-TER"},{"id":"bpk-f-26014010","group":"Floor and wall tiles","name":"Rectangle","size":"260 x 140 x 10 mm","kind":"rect","w":260,"h":140,"t":10,"note":"","cin7":"I-BPK-F-26014010-TER"},{"id":"bpk-r-2307012","group":"Floor and wall tiles","name":"Slim rectangle","size":"230 x 70 x 12 mm","kind":"rect","w":230,"h":70,"t":12,"note":"","cin7":"I-BPK-R2307012-TER"},{"id":"bpk-r-2307012-buf","group":"Floor and wall tiles","name":"Slim rectangle, Buff","size":"230 x 70 x 12 mm","kind":"rect","w":230,"h":70,"t":12,"note":"Buff colour","cin7":"I-BPK-R-2307012-BUF"},{"id":"bpk-s-20020012","group":"Floor and wall tiles","name":"Square","size":"200 x 200 x 12 mm","kind":"square","w":200,"h":200,"t":12,"note":"","cin7":"I-BPK-S-20020012-TER"},{"id":"bpk-o-20020012","group":"Floor and wall tiles","name":"Octagon","size":"200 x 200 x 12 mm","kind":"octagon","w":200,"h":200,"t":12,"note":"","cin7":"I-BPK-O-20020012-TER"},{"id":"bpk-r-20010012","group":"Floor and wall tiles","name":"Rectangle","size":"200 x 100 x 12 mm","kind":"rect","w":200,"h":100,"t":12,"note":"","cin7":"I-BPK-R-20010012-TER"},{"id":"bpk-r-160608","group":"Floor and wall tiles","name":"Subway","size":"160 x 60 x 8 mm","kind":"rect","w":160,"h":60,"t":8,"note":"","cin7":"I-BPK-R160608-TER"},{"id":"bpk-s-15015012","group":"Floor and wall tiles","name":"Square","size":"150 x 150 x 12 mm","kind":"square","w":150,"h":150,"t":12,"note":"","cin7":"I-BPK-S-15015010-TER"},{"id":"bpk-h-15015010","group":"Floor and wall tiles","name":"Hexagon","size":"150 x 150 x 10 mm","kind":"hexagon","w":150,"h":150,"t":10,"note":"","cin7":"I-BPK-H-15015010-TER"},{"id":"bpk-s-1001008","group":"Floor and wall tiles","name":"Square","size":"100 x 100 x 8 mm","kind":"square","w":100,"h":100,"t":8,"note":"","cin7":"I-BPK-S-1001008-TER"},{"id":"bpk-st-20010010","group":"Floor and wall tiles","name":"Step tread","size":"200 x 100 x 10 mm","kind":"rect","w":200,"h":100,"t":10,"note":"","cin7":"I-BPK-ST-20010012-TER"},{"id":"bpk-b-30014050-ant","group":"Bricks","name":"Antique brick","size":"300 x 140 x 50 mm","kind":"brick","w":300,"h":140,"t":50,"note":"","cin7":"I-BPK-B-30014050-ANT"},{"id":"bpk-b-2208070","group":"Bricks","name":"Hollow brick","size":"220 x 80 x 70 mm","kind":"brick","w":220,"h":80,"t":70,"note":"","cin7":"I-BPK-B-2208070-Hollow-TER"},{"id":"bpk-b-20010050","group":"Bricks","name":"Brick","size":"200 x 100 x 50 mm","kind":"brick","w":200,"h":100,"t":50,"note":"","cin7":"I-BPK-B-20010050-TER"},{"id":"bpk-b-20010050-ant","group":"Bricks","name":"Antique brick","size":"200 x 100 x 50 mm","kind":"brick","w":200,"h":100,"t":50,"note":"","cin7":"I-BPK-B-20010050-ANT"},{"id":"bpk-b-2005040","group":"Bricks","name":"Slim brick","size":"200 x 50 x 40 mm","kind":"brick","w":200,"h":50,"t":40,"note":"","cin7":"I-BPK-B-2005040-TER"},{"id":"bpk-ab-zz","group":"Ventilation blocks","name":"Zigzag block","size":"310 x 200 mm","kind":"rect","w":310,"h":200,"t":null,"note":"","cin7":"I-BPK-AB-ZZ-12010-TER"},{"id":"bpk-ab-8x","group":"Ventilation blocks","name":"Eight cross block","size":"250 x 120 mm","kind":"rect","w":250,"h":120,"t":null,"note":"","cin7":"I-BPK-BB8X-25128-TER"},{"id":"bpk-ab-brk4l","group":"Ventilation blocks","name":"Four hole brick, large","size":"250 x 120 mm","kind":"rect","w":250,"h":120,"t":null,"note":"","cin7":"I-BPK-AB-BRK4LGE-2501208-TER"},{"id":"bpk-ab-brk4m","group":"Ventilation blocks","name":"Four hole brick, medium","size":"250 x 120 mm","kind":"rect","w":250,"h":120,"t":null,"note":"","cin7":"I-BPK-AB-BRK4MED-2501206-TER"},{"id":"bpk-ab-circles","group":"Ventilation blocks","name":"Circles block","size":"200 x 200 mm","kind":"square","w":200,"h":200,"t":null,"note":"","cin7":"I-BPK-BB-202008-TER"},{"id":"bpk-ab-eye","group":"Ventilation blocks","name":"Eye of Good Fortune block","size":"165 x 165 mm","kind":"square","w":165,"h":165,"t":null,"note":"","cin7":"I-BPK-BB-16516565-TER"}],"big_colour":"Laterite"};
 (function(){
@@ -146,6 +154,8 @@ var DATA = {"colours":[{"id":"col-brown","name":"Brown","img":"https://pictures.
   var CLAY="#B5653F", EDGE="#7A3E22", BUFF="#D9B98C";
   function $(id){return document.getElementById(id);}
   var picked=[]; // {type,id,shape}
+  var SF=SampleFlow({key:"terracotta",max:MAX,photos:"https://www.middleearthtiles.com/terracotta/",onNext:function(){openOv();}});
+  function save(){SF.save(picked,!picked.length);}
   var byId={};
   DATA.bpk.forEach(function(b){byId[b.id]={type:"bpk",o:b};});
   DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
@@ -212,26 +222,29 @@ var DATA = {"colours":[{"id":"col-brown","name":"Brown","img":"https://pictures.
   function toggle(id){
     var i=idx(id);
     if(i>=0)picked.splice(i,1);
-    else{ if(picked.length>=MAX){alert("That is as many samples as we can send in one request. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
-    refresh();
+    else{ if(picked.length>=MAX){SF.toast("That is as many samples as we can send in one request. Remove one to add another, or tap <b>Next</b>.");return;} picked.push({id:id,shape:""}); }
+    refresh(true);
   }
-  function refresh(){
+  function refresh(byUser){
     document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
     $("bar").classList.toggle("on",picked.length>0);
-    $("cnt").textContent=picked.length+" chosen";
+    save(); SF.update(picked.length,{userAction:byUser});
     var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var s=document.createElement("span"); thumb(byId[p.id],s); m.appendChild(s);});
   }
   function shapesFor(colour){return DATA.shapes.filter(function(s){return !s.big||colour===DATA.big_colour;});}
+  // picks saved on this device come back ticked
+  (SF.load()||[]).forEach(function(p){if(p&&(byId[p.id])&&idx(p.id)<0&&picked.length<MAX)picked.push(p);});
+  refresh();
   function renderPicks(){
     var box=$("picks"); box.innerHTML="";
     picked.forEach(function(p){
       var e=byId[p.id], r=document.createElement("div"); r.className="pick";
-      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove">&times;</button>';
+      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove this sample" title="Remove">&times;</button>';
       thumb(e,r.querySelector(".th")); r.querySelector("b").textContent=title(e); r.querySelector("small").textContent=sub(e);
       if(e.type==="col"){
         var sel=document.createElement("select"); sel.innerHTML='<option value="">Shape and size: not sure yet</option>';
         shapesFor(e.o.name).forEach(function(s){var o=document.createElement("option"); o.value=s.code; o.textContent=s.label; if(p.shape===s.code)o.selected=true; sel.appendChild(o);});
-        sel.onchange=function(){p.shape=sel.value; renderGuide();};
+        sel.onchange=function(){p.shape=sel.value; save(); renderGuide();};
         r.children[1].appendChild(sel);
       }
       r.querySelector(".x").onclick=function(){toggle(p.id); if(!picked.length){closeOv();return;} renderPicks(); renderGuide();};
@@ -253,7 +266,7 @@ var DATA = {"colours":[{"id":"col-brown","name":"Brown","img":"https://pictures.
   function openFull(u){var o=document.createElement("div"); o.className="fullguide"; o.innerHTML='<div class="fgbar"><button type="button" class="btn">Close</button></div><img alt="Your sample guide, full size">'; o.querySelector("img").src=u; o.querySelector("button").onclick=function(){o.parentNode.removeChild(o);}; document.body.appendChild(o);}
   function openOv(){ $("step1").hidden=false; $("done").hidden=true; $("msg").textContent=""; renderPicks(); renderGuide(); $("ov").classList.add("on"); $("ov").scrollTop=0; }
   function closeOv(){ $("ov").classList.remove("on"); }
-  $("go").onclick=openOv; $("back").onclick=closeOv;
+  $("back").onclick=closeOv; $("back2").onclick=closeOv;
   $("close").onclick=function(){picked=[]; refresh(); closeOv(); document.getElementById("sform").reset();};
   $("send").onclick=function(){
     var f=$("sform"), d={}; new FormData(f).forEach(function(v,k){d[k]=v;});
@@ -268,6 +281,7 @@ var DATA = {"colours":[{"id":"col-brown","name":"Brown","img":"https://pictures.
         $("send").disabled=false;
         if(!x.ok||!x.j.ok){ $("msg").textContent=(x.j&&x.j.error)||("Something went wrong. Please email "+EMAIL+"."); return; }
         $("step1").hidden=true; $("done").hidden=false;
+        picked=[]; refresh(); SF.clear();
         $("doneText").textContent=x.j.sent===false?"We have your request and will be in touch shortly. Your confirmation email may take a little longer than usual.":"We have emailed you a copy with your sample guide. We will be in touch shortly to confirm when your samples are on their way.";
       })
       .catch(function(){ $("send").disabled=false; $("msg").textContent="We could not send that just now. Please try again, or email "+EMAIL+"."; });

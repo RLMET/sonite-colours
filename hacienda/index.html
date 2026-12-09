@@ -78,26 +78,32 @@
   .shp svg{width:100%;height:100%}
   #fams{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 </style>
+<link rel="stylesheet" href="../sample-flow.css?v=1">
 </head>
 <body>
 <div class="wrap">
   <h1>Order Hacienda samples</h1>
   <p class="intro">Hand-glazed tiles made in Thailand, glazed over a white clay body, in 58 glaze colours and a wide range of shapes, from 25x25 mosaics to 300x200, plus fishscale. With so many combinations, we can&rsquo;t keep a sample of every one. We send the glaze on a tile we have here, which may be a different shape from the one you chose, and we&rsquo;ll let you know before anything is posted.</p>
   <ol class="steps"><li><b>1</b>Pick your colours</li><li><b>2</b>Tell us the shape you have in mind, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
+  <div class="sf-sticky">
   <div class="tabs" id="fams" role="group" aria-label="Colour"></div>
+  <div class="sf-strip" id="sfStrip" hidden><span id="sfStripCnt"></span><a href="#" id="sfStripNext">Next<span class="sf-long">: review and send</span> &rarr;</a></div>
+  </div>
   <p class="count" id="count"></p>
   <div class="grid" id="col"></div>
   <p class="note">Hand-applied glazes vary from tile to tile, and from batch to batch, and screens show colour differently. Your sample is the final check. Questions? Call 09 360 2638 or email sales@middleearthtiles.co.nz.</p>
 </div>
 
-<div class="bar" id="bar">
-  <div class="mini" id="mini"></div>
-  <div><span id="cnt"></span> <button class="btn" id="go" type="button">Request my samples</button></div>
+<div class="bar sf-bar" id="bar" role="region" aria-label="Your samples">
+  <div class="sf-left"><div class="mini" id="mini"></div><div class="sf-txt"><b id="cnt"></b><small>Saved on this device, so you can look around and come back.</small></div></div>
+  <button class="sf-next" id="go" type="button">Next: review and send &rarr;</button>
 </div>
+<div class="sf-toast" id="sfToast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="ov" role="dialog" aria-modal="true">
   <div class="panel">
     <div id="step1">
+      <div class="sf-top"><button type="button" id="back2">&larr; Keep browsing</button><a class="sf-photos" href="#">Look at the photos again</a></div>
       <h2>Your samples</h2>
       <div id="picks"></div>
       <h2>Your sample guide</h2>
@@ -119,8 +125,9 @@
       </form>
       <div class="row">
         <button class="btn" id="send" type="button">Send my request</button>
-        <button class="btn secondary" id="back" type="button">Back to the colours</button>
+        <button class="btn sf-keep" id="back" type="button">Keep browsing</button>
       </div>
+      <p class="sf-saved">Your choices stay saved on this device for 14 days. <a class="sf-photos" href="#">Look at the photos again</a></p>
       <p class="msg" id="msg"></p>
     </div>
     <div class="done" id="done" hidden>
@@ -131,6 +138,7 @@
   </div>
 </div>
 
+<script src="../sample-flow.js?v=1"></script>
 <script>
 var DATA = {"colours":[{"id":"hac-rosy-white","name":"Rosy White","family":"White and cream","hex":"#bcb292"},{"id":"hac-smoky-white","name":"Smoky White","family":"White and cream","hex":"#858b7e"},{"id":"hac-glossy-white","name":"Glossy White","family":"White and cream","hex":"#a8a291"},{"id":"hac-ivory","name":"Ivory","family":"White and cream","hex":"#b6b3a2"},{"id":"hac-milky-white","name":"Milky White","family":"White and cream","hex":"#bbbdbc"},{"id":"hac-sandy-white","name":"Sandy White","family":"White and cream","hex":"#afa07f"},{"id":"hac-coral-white","name":"Coral White","family":"White and cream","hex":"#cc9c76"},{"id":"hac-malted-milk","name":"Malted Milk","family":"White and cream","hex":"#c0b49e"},{"id":"hac-oat-milk","name":"Oat Milk","family":"White and cream","hex":"#bb9575"},{"id":"hac-mustard-yellow","name":"Mustard Yellow","family":"Yellow and brown","hex":"#ca9422"},{"id":"hac-barley-brown","name":"Barley Brown","family":"Yellow and brown","hex":"#cab075"},{"id":"hac-chrome-brown","name":"Chrome Brown","family":"Yellow and brown","hex":"#886426"},{"id":"hac-yellow-brown","name":"Yellow Brown","family":"Yellow and brown","hex":"#a96f29"},{"id":"hac-golden-brown","name":"Golden Brown","family":"Yellow and brown","hex":"#622b06"},{"id":"hac-copper-brown","name":"Copper Brown","family":"Yellow and brown","hex":"#693a33"},{"id":"hac-beaver-brown","name":"Beaver Brown","family":"Yellow and brown","hex":"#4a2a23"},{"id":"hac-earth-brown","name":"Earth Brown","family":"Yellow and brown","hex":"#694632"},{"id":"hac-light-brown","name":"Light Brown","family":"Yellow and brown","hex":"#8d725d"},{"id":"hac-chocolate","name":"Chocolate","family":"Yellow and brown","hex":"#836a5b"},{"id":"hac-shadow-brown","name":"Shadow Brown","family":"Yellow and brown","hex":"#403c3b"},{"id":"hac-avocado","name":"Avocado","family":"Green","hex":"#938b68"},{"id":"hac-celadon-green","name":"Celadon Green","family":"Green","hex":"#87794d"},{"id":"hac-celadon","name":"Celadon","family":"Green","hex":"#8e946b"},{"id":"hac-glossy-green","name":"Glossy Green","family":"Green","hex":"#7f9d64"},{"id":"hac-jade-green","name":"Jade Green","family":"Green","hex":"#8ea586"},{"id":"hac-pine-green","name":"Pine Green","family":"Green","hex":"#2a4b1e"},{"id":"hac-emerald-green","name":"Emerald Green","family":"Green","hex":"#286548"},{"id":"hac-turquoise-green","name":"Turquoise Green","family":"Green","hex":"#0e665a"},{"id":"hac-cactus-green","name":"Cactus Green","family":"Green","hex":"#406c6b"},{"id":"hac-deep-green","name":"Deep Green","family":"Green","hex":"#243a33"},{"id":"hac-green","name":"Green","family":"Green","hex":"#174948"},{"id":"hac-aquamarine","name":"Aquamarine","family":"Blue","hex":"#3f9c99"},{"id":"hac-turquoise-blue","name":"Turquoise Blue","family":"Blue","hex":"#38898d"},{"id":"hac-peacock","name":"Peacock","family":"Blue","hex":"#487573"},{"id":"hac-crystal-blue","name":"Crystal Blue","family":"Blue","hex":"#518f9c"},{"id":"hac-ocean-blue","name":"Ocean Blue","family":"Blue","hex":"#266278"},{"id":"hac-hazy-blue","name":"Hazy Blue","family":"Blue","hex":"#a9b0b5"},{"id":"hac-sky-blue","name":"Sky Blue","family":"Blue","hex":"#447acd"},{"id":"hac-lavender-blue","name":"Lavender Blue","family":"Blue","hex":"#738eb5"},{"id":"hac-celadon-blue","name":"Celadon Blue","family":"Blue","hex":"#243269"},{"id":"hac-royal-blue","name":"Royal Blue","family":"Blue","hex":"#142058"},{"id":"hac-indigo-blue","name":"Indigo Blue","family":"Blue","hex":"#17337e"},{"id":"hac-ultramarine","name":"Ultramarine","family":"Blue","hex":"#262699"},{"id":"hac-dark-blue","name":"Dark Blue","family":"Blue","hex":"#334c62"},{"id":"hac-celadon-gray","name":"Celadon Gray","family":"Grey and black","hex":"#61798a"},{"id":"hac-tin-gray","name":"Tin Gray","family":"Grey and black","hex":"#a5aba5"},{"id":"hac-silk-gray","name":"Silk Gray","family":"Grey and black","hex":"#61585b"},{"id":"hac-ultimate-black","name":"Ultimate Black","family":"Grey and black","hex":"#414140"},{"id":"hac-peach","name":"Peach","family":"Pink, red and orange","hex":"#cb7957"},{"id":"hac-rose-pink","name":"Rose Pink","family":"Pink, red and orange","hex":"#c07076"},{"id":"hac-pink-red","name":"Pink-Red","family":"Pink, red and orange","hex":"#994343"},{"id":"hac-red-coralline","name":"Red Coralline","family":"Pink, red and orange","hex":"#b44e37"},{"id":"hac-maroon","name":"Maroon","family":"Pink, red and orange","hex":"#903c33"},{"id":"hac-poppy-red","name":"Poppy Red","family":"Pink, red and orange","hex":"#b73609"},{"id":"hac-orange","name":"Orange","family":"Pink, red and orange","hex":"#da7a44"},{"id":"hac-orange-yellow","name":"Orange-Yellow","family":"Pink, red and orange","hex":"#c8833a"},{"id":"hac-purple","name":"Purple","family":"Purple","hex":"#946077"},{"id":"hac-violet","name":"Violet","family":"Purple","hex":"#493649"}],"shapes":[{"code":"LT-411","kind":"square","label":"Square 25x25 mm","w":25,"h":25},{"code":"LT-422","kind":"square","label":"Square 50x50 mm","w":50,"h":50},{"code":"LT-433","kind":"square","label":"Square 75x75 mm","w":75,"h":75},{"code":"LT-444","kind":"square","label":"Square 100x100 mm","w":100,"h":100},{"code":"LT-455","kind":"square","label":"Square 125x125 mm","w":125,"h":125},{"code":"LT-466","kind":"square","label":"Square 150x150 mm","w":150,"h":150},{"code":"LT-477","kind":"square","label":"Square 175x175 mm","w":175,"h":175},{"code":"LT-488","kind":"square","label":"Square 200x200 mm","w":200,"h":200},{"code":"LT-412","kind":"rect","label":"Rectangle 50x25 mm","w":50,"h":25},{"code":"LT-414","kind":"rect","label":"Rectangle 100x25 mm","w":100,"h":25},{"code":"LT-424","kind":"rect","label":"Rectangle 100x50 mm","w":100,"h":50},{"code":"LT-426","kind":"rect","label":"Rectangle 150x50 mm","w":150,"h":50},{"code":"LT-428","kind":"rect","label":"Rectangle 200x50 mm","w":200,"h":50},{"code":"LT-436","kind":"rect","label":"Rectangle 150x75 mm","w":150,"h":75},{"code":"LT-438","kind":"rect","label":"Rectangle 200x75 mm","w":200,"h":75},{"code":"LT-448","kind":"rect","label":"Rectangle 200x100 mm","w":200,"h":100},{"code":"LT-4812","kind":"rect","label":"Rectangle 300x200 mm","w":300,"h":200},{"code":"LT-322","kind":"triangle","label":"Triangle 50 mm","w":50,"h":50},{"code":"LT-333","kind":"triangle","label":"Triangle 75 mm","w":75,"h":75},{"code":"LT-344","kind":"triangle","label":"Triangle 100 mm","w":100,"h":100},{"code":"LT-366","kind":"triangle","label":"Triangle 150 mm","w":150,"h":150},{"code":"LT-388","kind":"triangle","label":"Triangle 200 mm","w":200,"h":200},{"code":"LT-8621","kind":"octagon_dot","label":"Octagon with corner insert 150 mm","w":150,"h":150},{"code":"LT-8821","kind":"octagon_dot","label":"Octagon with corner insert 200 mm","w":200,"h":200},{"code":"LT-8624","kind":"octagon","label":"Octagon 150 mm","w":150,"h":150},{"code":"LT-8824","kind":"octagon","label":"Octagon 200 mm","w":200,"h":200},{"code":"LT-606","kind":"hexagon","label":"Hexagon 150 mm","w":150,"h":150},{"code":"LT-605","kind":"hexagon","label":"Hexagon 125 mm","w":125,"h":125},{"code":"LT-604","kind":"hexagon","label":"Hexagon 100 mm","w":100,"h":100},{"code":"LT-600","kind":"hexagon_long","label":"Long hexagon 150x75 mm","w":150,"h":75},{"code":"LT-011","kind":"circle","label":"Circle 25 mm","w":25,"h":25},{"code":"LT-022","kind":"circle","label":"Circle 50 mm","w":50,"h":50},{"code":"LT-033","kind":"circle","label":"Circle 75 mm","w":75,"h":75},{"code":"LT-F01","kind":"fish","label":"Fishscale 150x160 mm","w":150,"h":160},{"code":"LT-H01","kind":"special","label":"Bow tie 150 mm","w":150,"h":150},{"code":"LT-B01","kind":"diamond","label":"Diamond 50 mm","w":50,"h":50},{"code":"LT-F02","kind":"fish","label":"Fishscale 75x80 mm","w":75,"h":80},{"code":"LT-C41","kind":"special","label":"Tapered 100 mm","w":100,"h":100},{"code":"LT-C42","kind":"special","label":"Fan 100 mm","w":100,"h":100},{"code":"LT-426L","kind":"special","label":"Chevron end left 150x50 mm","w":150,"h":50},{"code":"LT-426M","kind":"special","label":"Chevron middle 150x50 mm","w":150,"h":50},{"code":"LT-426R","kind":"special","label":"Chevron end right 150x50 mm","w":150,"h":50}]};
 (function(){
@@ -139,6 +147,8 @@ var DATA = {"colours":[{"id":"hac-rosy-white","name":"Rosy White","family":"Whit
   var API=(Q.get("api")||"https://web-production-d7c2c.up.railway.app").replace(/\/+$/,"");
   function $(id){return document.getElementById(id);}
   var picked=[]; // {id,shape}
+  var SF=SampleFlow({key:"hacienda",max:MAX,photos:"https://www.middleearthtiles.com/hacienda-range--browse-tiles/",onNext:function(){openOv();}});
+  function save(){SF.save(picked,!picked.length);}
   var byId={}; DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
   var FAMS=["White and cream","Yellow and brown","Green","Blue","Grey and black","Pink, red and orange","Purple"];
   var fam="";
@@ -184,32 +194,35 @@ var DATA = {"colours":[{"id":"hac-rosy-white","name":"Rosy White","family":"Whit
   function toggle(id){
     var i=idx(id);
     if(i>=0)picked.splice(i,1);
-    else{ if(picked.length>=MAX){alert("That is as many samples as we can send in one request. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
-    refresh();
+    else{ if(picked.length>=MAX){SF.toast("That is as many samples as we can send in one request. Remove one to add another, or tap <b>Next</b>.");return;} picked.push({id:id,shape:""}); }
+    refresh(true);
   }
-  function refresh(){
+  function refresh(byUser){
     document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
     $("bar").classList.toggle("on",picked.length>0);
-    $("cnt").textContent=picked.length+" chosen";
+    save(); SF.update(picked.length,{userAction:byUser});
     var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var s=document.createElement("span"); thumb(byId[p.id],s); m.appendChild(s);});
   }
+  // picks saved on this device come back ticked
+  (SF.load()||[]).forEach(function(p){if(p&&(byId[p.id])&&idx(p.id)<0&&picked.length<MAX)picked.push(p);});
+  refresh();
   function renderPicks(){
     var box=$("picks"); box.innerHTML="";
     picked.forEach(function(p){
       var e=byId[p.id], r=document.createElement("div"); r.className="pick";
-      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove">&times;</button>';
+      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove this sample" title="Remove">&times;</button>';
       thumb(e,r.querySelector(".th")); r.querySelector("b").textContent=title(e); r.querySelector("small").textContent=sub(e);
       var sel=document.createElement("select"); sel.innerHTML='<option value="">Shape you have in mind (optional)</option>';
       DATA.shapes.forEach(function(s){var o=document.createElement("option"); o.value=s.code; o.textContent=s.label; if(p.shape===s.code)o.selected=true; sel.appendChild(o);});
       var dr=document.createElement("span"); dr.className="shp";
       function drawSel(){var s=null; DATA.shapes.forEach(function(x){if(x.code===p.shape)s=x;}); dr.innerHTML=s?svg(s,e.o.hex):"";}
-      sel.onchange=function(){p.shape=sel.value; drawSel(); renderGuide();};
+      sel.onchange=function(){p.shape=sel.value; save(); drawSel(); renderGuide();};
       r.children[1].appendChild(sel); r.children[1].appendChild(dr); drawSel();
       r.querySelector(".x").onclick=function(){toggle(p.id); if(!picked.length){closeOv();return;} renderPicks(); renderGuide();};
       box.appendChild(r);
     });
   }
-  var pre=Q.get("pick"); if(pre&&byId[pre]){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
+  var pre=Q.get("pick"); if(pre&&byId[pre]&&idx(pre)<0&&picked.length<MAX){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
   var guideTimer=null;
   function payloadPicks(){return picked.map(function(p){return {id:p.id,shape:p.shape};});}
   function renderGuide(){
@@ -225,7 +238,7 @@ var DATA = {"colours":[{"id":"hac-rosy-white","name":"Rosy White","family":"Whit
   function openFull(u){var o=document.createElement("div"); o.className="fullguide"; o.innerHTML='<div class="fgbar"><button type="button" class="btn">Close</button></div><img alt="Your sample guide, full size">'; o.querySelector("img").src=u; o.querySelector("button").onclick=function(){o.parentNode.removeChild(o);}; document.body.appendChild(o);}
   function openOv(){ $("step1").hidden=false; $("done").hidden=true; $("msg").textContent=""; renderPicks(); renderGuide(); $("ov").classList.add("on"); $("ov").scrollTop=0; }
   function closeOv(){ $("ov").classList.remove("on"); }
-  $("go").onclick=openOv; $("back").onclick=closeOv;
+  $("back").onclick=closeOv; $("back2").onclick=closeOv;
   $("close").onclick=function(){picked=[]; refresh(); closeOv(); document.getElementById("sform").reset();};
   $("send").onclick=function(){
     var f=$("sform"), d={}; new FormData(f).forEach(function(v,k){d[k]=v;});
@@ -240,6 +253,7 @@ var DATA = {"colours":[{"id":"hac-rosy-white","name":"Rosy White","family":"Whit
         $("send").disabled=false;
         if(!x.ok||!x.j.ok){ $("msg").textContent=(x.j&&x.j.error)||("Something went wrong. Please email "+EMAIL+"."); return; }
         $("step1").hidden=true; $("done").hidden=false;
+        picked=[]; refresh(); SF.clear();
         $("doneText").textContent=x.j.sent===false?"We have your request and will be in touch shortly. Your confirmation email may take a little longer than usual.":"We have emailed you a copy with your sample guide. We will be in touch shortly to confirm when your samples are on their way.";
       })
       .catch(function(){ $("send").disabled=false; $("msg").textContent="We could not send that just now. Please try again, or email "+EMAIL+"."; });

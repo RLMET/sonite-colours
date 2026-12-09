@@ -78,27 +78,33 @@
   .shp svg{width:100%;height:100%}
   #fams{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 </style>
+<link rel="stylesheet" href="../sample-flow.css?v=1">
 </head>
 <body>
 <div class="wrap">
   <h1>Order Villa samples</h1>
   <p class="intro">Hand-glazed Villa tiles from Thailand in 78 colours, in subway, square, hexagon and mosaic sizes. Pick up to four and we&rsquo;ll send samples.</p>
   <ol class="steps"><li><b>1</b>Pick your colours</li><li><b>2</b>Tell us the shape you have in mind, if you know it</li><li><b>3</b>Tell us where to send them</li></ol>
+  <div class="sf-sticky">
   <div class="tabs" id="fams" role="group" aria-label="Colour"></div>
   <div class="tabs" id="fins" role="group" aria-label="Finish" style="margin-top:8px"></div>
+  <div class="sf-strip" id="sfStrip" hidden><span id="sfStripCnt"></span><a href="#" id="sfStripNext">Next<span class="sf-long">: review and send</span> &rarr;</a></div>
+  </div>
   <p class="count" id="count"></p>
   <div class="grid" id="col"></div>
   <p class="note">Hand-applied glazes vary from tile to tile. Questions? Call 09 360 2638 or email sales@middleearthtiles.co.nz.</p>
 </div>
 
-<div class="bar" id="bar">
-  <div class="mini" id="mini"></div>
-  <div><span id="cnt"></span> <button class="btn" id="go" type="button">Request my samples</button></div>
+<div class="bar sf-bar" id="bar" role="region" aria-label="Your samples">
+  <div class="sf-left"><div class="mini" id="mini"></div><div class="sf-txt"><b id="cnt"></b><small>Saved on this device, so you can look around and come back.</small></div></div>
+  <button class="sf-next" id="go" type="button">Next: review and send &rarr;</button>
 </div>
+<div class="sf-toast" id="sfToast" role="status" aria-live="polite"></div>
 
 <div class="overlay" id="ov" role="dialog" aria-modal="true">
   <div class="panel">
     <div id="step1">
+      <div class="sf-top"><button type="button" id="back2">&larr; Keep browsing</button><a class="sf-photos" href="#">Look at the photos again</a></div>
       <h2>Your samples</h2>
       <div id="picks"></div>
       <h2>Your sample guide</h2>
@@ -120,8 +126,9 @@
       </form>
       <div class="row">
         <button class="btn" id="send" type="button">Send my request</button>
-        <button class="btn secondary" id="back" type="button">Back to the colours</button>
+        <button class="btn sf-keep" id="back" type="button">Keep browsing</button>
       </div>
+      <p class="sf-saved">Your choices stay saved on this device for 14 days. <a class="sf-photos" href="#">Look at the photos again</a></p>
       <p class="msg" id="msg"></p>
     </div>
     <div class="done" id="done" hidden>
@@ -132,6 +139,7 @@
   </div>
 </div>
 
+<script src="../sample-flow.js?v=1"></script>
 <script>
 var DATA = {"colours":[{"id":"vil-fern-green","name":"Fern Green","family":"Green","hex":"#365a25","chart":false,"finish":"Crackle"},{"id":"vil-lime","name":"Lime","family":"Green","hex":"#9da734","img":"https://pictures.rs-cdn.com/CF-a200d4b3-4139-49a0-9d88-a7a74e1d2f0f/trim=427;0;427;683,width=400,height=200,fit=cover/c0719d80cd830e986b21daa8984abad9.png","chart":false,"finish":"Crackle"},{"id":"vil-emerald","name":"Emerald","family":"Green","hex":"#2d9852","img":"https://pictures.rs-cdn.com/CF-a200d49c-c713-4024-be10-ed1716ae18f8/trim=427;0;427;683,width=400,height=200,fit=cover/4eb5df7a8cdabcf27fe45eac9f044c01.png","chart":false,"finish":"Crackle"},{"id":"vil-caribbean-sea","name":"Caribbean Sea","family":"Green","hex":"#085e4b","img":"https://pictures.rs-cdn.com/CF-a200d3c8-811e-4eec-8f84-5ad587aec3bc/trim=427;0;427;683,width=400,height=200,fit=cover/3685978b0c69e34f7f7f720065482889.png","chart":false,"finish":"Even colour"},{"id":"vil-malachite","name":"Malachite","family":"Green","hex":"#105422","img":"https://pictures.rs-cdn.com/CF-a200d4b5-1e36-4c20-856f-682c037f13a3/trim=427;0;427;683,width=400,height=200,fit=cover/87d08378014c000f8637dd82c121a60b.jpg","chart":false,"finish":"Speckled"},{"id":"vil-avocado","name":"Avocado","family":"Green","hex":"#4fb579","img":"https://pictures.rs-cdn.com/CF-a200d491-5639-4daa-8782-01076bd43563/trim=427;0;427;683,width=400,height=200,fit=cover/788cfe25174fc17a9654b36259b530d3.png","chart":false,"finish":"Even colour"},{"id":"vil-moss","name":"Moss","family":"Green","hex":"#6a7661","img":"https://pictures.rs-cdn.com/CF-a200d3dd-7a72-4cfe-a323-39372d9f4e74/trim=427;0;427;683,width=400,height=200,fit=cover/399b0fa4473df7c6d372fbe7b7143476.png","chart":false,"finish":"Speckled"},{"id":"vil-crystal-mint","name":"Crystal Mint","family":"Green","hex":"#48956d","img":"https://pictures.rs-cdn.com/CF-a200d3fa-f8e6-41e3-aa18-fa4a4e3789a6/trim=427;0;427;683,width=400,height=200,fit=cover/1459333e14f81188738512199191f45e.png","chart":false,"finish":"Crystal"},{"id":"vil-light-olive","name":"Light Olive","family":"Green","hex":"#5f755f","img":"https://pictures.rs-cdn.com/CF-a200d4ce-54f2-490e-9e88-bb8958e02964/trim=427;0;427;683,width=400,height=200,fit=cover/c40e2b508801ed8733e1d2514d08f681.png","chart":false,"finish":"Mottled"},{"id":"vil-hunter-green","name":"Hunter Green","family":"Green","hex":"#004056","img":"https://pictures.rs-cdn.com/CF-a200d4a2-298b-41d9-868f-6d9ad196bbd7/trim=427;0;427;683,width=400,height=200,fit=cover/714f54e036c3e446fadf1e91f5aba49e.png","chart":false,"finish":"Even colour"},{"id":"vil-pacific-blue","name":"Pacific Blue","family":"Blue","hex":"#027599","img":"https://pictures.rs-cdn.com/CF-a200d4cc-f867-410e-bf3f-67af635562f4/trim=427;0;427;683,width=400,height=200,fit=cover/9a0dc3d92bc5e25f146bbfeee0f2667b.png","chart":false,"finish":"Crackle"},{"id":"vil-pandoras-forest","name":"Pandoras Forest","family":"Blue","hex":"#4e899f","img":"https://pictures.rs-cdn.com/CF-a200d3aa-6b65-44b8-9509-013c0ca10377/trim=427;0;427;683,width=400,height=200,fit=cover/41bc8115a6c83deca5c02871b583c0b2.png","chart":false,"finish":"Crackle"},{"id":"vil-dream-ocean","name":"Dream Ocean","family":"Blue","hex":"#099af3","img":"https://pictures.rs-cdn.com/CF-a200d3ac-6379-487b-8576-9a6d765561f3/trim=427;0;427;683,width=400,height=200,fit=cover/d70ffccc75917a807381ced0f844d940.png","chart":false,"finish":"Even colour"},{"id":"vil-indigo-blue","name":"Indigo Blue","family":"Blue","hex":"#022a93","img":"https://pictures.rs-cdn.com/CF-a200d3bb-372d-48eb-96ff-b08f8dfd299c/trim=427;0;427;683,width=400,height=200,fit=cover/67a589a21071b7ab1226b8f6285fe96f.png","chart":false,"finish":"Speckled"},{"id":"vil-crystal-blue","name":"Crystal Blue","family":"Blue","hex":"#1f94bb","img":"https://pictures.rs-cdn.com/CF-a200d3e3-2cc9-4134-8421-518bb0578792/trim=427;0;427;683,width=400,height=200,fit=cover/92c74c64a870618e5937253c8360c158.png","chart":false,"finish":"Crystal"},{"id":"vil-sky","name":"Sky","family":"Blue","hex":"#bddef3","img":"https://pictures.rs-cdn.com/CF-a200d46f-327c-454f-9ca0-aaaad4ce4077/trim=427;0;427;683,width=400,height=200,fit=cover/24f3f461592cd82c52137c9d9a20f11f.png","chart":false,"finish":"Even colour"},{"id":"vil-crystal-sapphire","name":"Crystal Sapphire","family":"Black and charcoal","hex":"#383936","img":"https://pictures.rs-cdn.com/CF-a200d41c-8024-4684-849d-801de97180dd/trim=427;0;427;683,width=400,height=200,fit=cover/d54ac6eb1fe70fcceb8d5c93ecd90538.png","chart":false,"finish":"Crystal"},{"id":"vil-gold-citron","name":"Gold Citron","family":"Brown","hex":"#b17441","img":"https://pictures.rs-cdn.com/CF-a200d437-d871-41a9-a464-f7fcccb2d6a4/trim=427;0;427;683,width=400,height=200,fit=cover/bd07e2f4aee284cb6d3395fcb69a484e.png","chart":false,"finish":"Gold flake"},{"id":"vil-serpentine","name":"Serpentine","family":"Brown","hex":"#745335","img":"https://pictures.rs-cdn.com/CF-a200d454-273f-4151-908e-6b048ce306e5/trim=427;0;427;683,width=400,height=200,fit=cover/b388050610e86e4d72a423677694d5ed.png","chart":false,"finish":"Gold flake"},{"id":"vil-pinite","name":"Pinite","family":"Brown","hex":"#513c33","img":"https://pictures.rs-cdn.com/CF-a200d44b-f41d-4005-9bf4-4a39808c2306/trim=427;0;427;683,width=400,height=200,fit=cover/317d6812ee36d4696ee454dc15649b6b.png","chart":false,"finish":"Gold flake"},{"id":"vil-crystal-amethyst","name":"Crystal Amethyst","family":"Black and charcoal","hex":"#1c1a17","img":"https://pictures.rs-cdn.com/CF-a200d426-4c11-4603-b107-97cab4e9d7ca/trim=427;0;427;683,width=400,height=200,fit=cover/68202ecfb4338450b4579dd1f22a7f7e.png","chart":false,"finish":"Crystal"},{"id":"vil-black-rutile","name":"Black Rutile","family":"Black and charcoal","hex":"#2d271c","img":"https://pictures.rs-cdn.com/CF-a200d471-edf4-4a91-ae72-3ec8749c4d30/trim=427;0;427;683,width=400,height=200,fit=cover/78d2ef9fac8628388a2a8f18f9681518.png","chart":false,"finish":"Gold flake"},{"id":"vil-diamond","name":"Diamond","family":"White, cream and grey","hex":"#dad1cc","img":"https://pictures.rs-cdn.com/CF-a200d48f-e4b0-470b-bad9-1a1bbea6554f/trim=427;0;427;683,width=400,height=200,fit=cover/59d67cebbbd3760dd138dd2faf57932d.png","chart":false,"finish":"Crackle"},{"id":"vil-blossom-hill","name":"Blossom Hill","family":"Pink and red","hex":"#a17c80","img":"https://pictures.rs-cdn.com/CF-a200d49b-4443-4215-b0a7-cd2886befd9a/trim=427;0;427;683,width=400,height=200,fit=cover/d8440459044bf95d2403c7b12325b507.png","chart":false,"finish":"Speckled"},{"id":"vil-lssp-26-azure","name":"Azure","code":"LSSP-26","family":"Blue","hex":"#3b70ad","chart":true,"finish":"Speckled"},{"id":"vil-pj-24-baby-blue","name":"Baby Blue","code":"PJ-24","family":"Blue","hex":"#5c88a0","chart":true,"finish":"Even colour"},{"id":"vil-nta-08-blossom-brown","name":"Blossom Brown","code":"NTA-08","family":"Brown","hex":"#783b1e","chart":true,"finish":"Mottled"},{"id":"vil-nta-25-blue-lilac","name":"Blue Lilac","code":"NTA-25","family":"Purple and lilac","hex":"#32326a","chart":true,"finish":"Mottled"},{"id":"vil-nta-21-blue-ribbon","name":"Blue Ribbon","code":"NTA-21","family":"Blue","hex":"#16123b","chart":true,"finish":"Even colour"},{"id":"vil-lssp-21-brick","name":"Brick","code":"LSSP-21","family":"Pink and red","hex":"#e66b6c","chart":true,"finish":"Even colour"},{"id":"vil-pj-30-bright-orange","name":"Bright Orange","code":"PJ-30","family":"Orange","hex":"#a82418","chart":true,"finish":"Even colour"},{"id":"vil-lssp-09-brown-cocoa","name":"Brown Cocoa","code":"LSSP-09","family":"Brown","hex":"#3e1d0e","chart":true,"finish":"Speckled"},{"id":"vil-pj-10-candy-pink","name":"Candy Pink","code":"PJ-10","family":"Pink and red","hex":"#8f1a18","chart":true,"finish":"Even colour"},{"id":"vil-lssp-25-carolina","name":"Carolina","code":"LSSP-25","family":"Blue","hex":"#659dc1","chart":true,"finish":"Even colour"},{"id":"vil-lssp-29-carrot","name":"Carrot","code":"LSSP-29","family":"Orange","hex":"#ce6726","chart":true,"finish":"Even colour"},{"id":"vil-pj-31-cherry-brown","name":"Cherry Brown","code":"PJ-31","family":"Brown","hex":"#43180e","chart":true,"finish":"Even colour"},{"id":"vil-lssp-10-chocolate","name":"Chocolate","code":"LSSP-10","family":"Brown","hex":"#543c2e","chart":true,"finish":"Speckled"},{"id":"vil-gt-01-cloudy-sky","name":"Cloudy Sky","code":"GT-01","family":"Blue","hex":"#5e969b","chart":true,"finish":"Mottled"},{"id":"vil-nta-09-coral-brown","name":"Coral Brown","code":"NTA-09","family":"Brown","hex":"#421c0b","chart":true,"finish":"Mottled"},{"id":"vil-lssp-20-cyber","name":"Cyber","code":"LSSP-20","family":"Orange","hex":"#ec9a33","chart":true,"finish":"Even colour"},{"id":"vil-pj-16-dark-green","name":"Dark Green","code":"PJ-16","family":"Green","hex":"#454027","chart":true,"finish":"Even colour"},{"id":"vil-lssp-30-ecru","name":"Ecru","code":"LSSP-30","family":"White, cream and grey","hex":"#9c876f","chart":true,"finish":"Speckled"},{"id":"vil-lssp-32-espresso","name":"Espresso","code":"LSSP-32","family":"Brown","hex":"#66442a","chart":true,"finish":"Speckled"},{"id":"vil-pj-13-fern-green","name":"Fern Green","code":"PJ-13","family":"Green","hex":"#81902b","chart":true,"finish":"Even colour"},{"id":"vil-lssp-24-fossil","name":"Fossil","code":"LSSP-24","family":"White, cream and grey","hex":"#73676a","chart":true,"finish":"Speckled"},{"id":"vil-nta-14-golden-brown","name":"Golden Brown","code":"NTA-14","family":"Brown","hex":"#643a12","chart":true,"finish":"Mottled"},{"id":"vil-nta-22-indigo-glaze","name":"Indigo Glaze","code":"NTA-22","family":"Blue","hex":"#27253b","chart":true,"finish":"Mottled"},{"id":"vil-pj-02-ivory","name":"Ivory","code":"PJ-02","family":"White, cream and grey","hex":"#d8d3c5","chart":true,"finish":"Even colour"},{"id":"vil-lssp-27-jungle","name":"Jungle","code":"LSSP-27","family":"Black and charcoal","hex":"#1d2318","chart":true,"finish":"Speckled"},{"id":"vil-lssp-19-lemon","name":"Lemon","code":"LSSP-19","family":"Yellow and gold","hex":"#f8ed81","chart":true,"finish":"Even colour"},{"id":"vil-pj-11-lemon-yellow","name":"Lemon Yellow","code":"PJ-11","family":"Yellow and gold","hex":"#c08f2f","chart":true,"finish":"Even colour"},{"id":"vil-nta-11-light-amber","name":"Light Amber","code":"NTA-11","family":"Yellow and gold","hex":"#a27e2e","chart":true,"finish":"Mottled"},{"id":"vil-pj-12-marigold","name":"Marigold","code":"PJ-12","family":"Orange","hex":"#ba5121","chart":true,"finish":"Even colour"},{"id":"vil-lssp-01-matt-snow","name":"Matt Snow","code":"LSSP-01","family":"White, cream and grey","hex":"#e5e6d9","chart":true,"finish":"Matt"},{"id":"vil-lssp-34-mauve","name":"Mauve","code":"LSSP-34","family":"Purple and lilac","hex":"#69545e","chart":true,"finish":"Speckled"},{"id":"vil-lssp-18-maya","name":"Maya","code":"LSSP-18","family":"Blue","hex":"#81c7d1","chart":true,"finish":"Even colour"},{"id":"vil-lssp-11-metalice-stone","name":"Metalice Stone","code":"LSSP-11","family":"Brown","hex":"#554d3a","chart":true,"finish":"Speckled"},{"id":"vil-lssp-33-mink","name":"Mink","code":"LSSP-33","family":"White, cream and grey","hex":"#a68f7e","chart":true,"finish":"Speckled"},{"id":"vil-lssp-06-nautical-blue","name":"Nautical Blue","code":"LSSP-06","family":"Blue","hex":"#1a276b","chart":true,"finish":"Even colour"},{"id":"vil-pj-07-navy-blue","name":"Navy Blue","code":"PJ-07","family":"Blue","hex":"#281a14","chart":true,"finish":"Even colour"},{"id":"vil-pj-08-nimbus-grey","name":"Nimbus Grey","code":"PJ-08","family":"White, cream and grey","hex":"#9a909a","chart":true,"finish":"Even colour"},{"id":"vil-nta-04-ocean-blue","name":"Ocean Blue","code":"NTA-04","family":"Blue","hex":"#45818d","chart":true,"finish":"Mottled"},{"id":"vil-pj-06-opaque-black","name":"Opaque Black","code":"PJ-06","family":"Black and charcoal","hex":"#271710","chart":true,"finish":"Even colour"},{"id":"vil-pj-01-opaque-white","name":"Opaque White","code":"PJ-01","family":"White, cream and grey","hex":"#dedcdc","chart":true,"finish":"Even colour"},{"id":"vil-lssp-05-peacock-plume","name":"Peacock Plume","code":"LSSP-05","family":"Blue","hex":"#092146","chart":true,"finish":"Speckled"},{"id":"vil-lssp-23-pearl-river","name":"Pearl River","code":"LSSP-23","family":"White, cream and grey","hex":"#d4d3cc","chart":true,"finish":"Even colour"},{"id":"vil-lssp-22-persian","name":"Persian","code":"LSSP-22","family":"Pink and red","hex":"#da352d","chart":true,"finish":"Even colour"},{"id":"vil-nta-10-reddish-brown","name":"Reddish Brown","code":"NTA-10","family":"Black and charcoal","hex":"#251810","chart":true,"finish":"Even colour"},{"id":"vil-pj-03-ruby-red","name":"Ruby Red","code":"PJ-03","family":"Pink and red","hex":"#972717","chart":true,"finish":"Even colour"},{"id":"vil-lssp-35-sepia","name":"Sepia","code":"LSSP-35","family":"Brown","hex":"#9c7862","chart":true,"finish":"Speckled"},{"id":"vil-lssp-36-shadow","name":"Shadow","code":"LSSP-36","family":"Brown","hex":"#342821","chart":true,"finish":"Speckled"},{"id":"vil-lssp-03-sky-breeze","name":"Sky Breeze","code":"LSSP-03","family":"Blue","hex":"#598078","chart":true,"finish":"Speckled"},{"id":"vil-nta-01-snow-glaze","name":"Snow Glaze","code":"NTA-01","family":"White, cream and grey","hex":"#b8aa9c","chart":true,"finish":"Mottled"},{"id":"vil-lssp-16-tangerine","name":"Tangerine","code":"LSSP-16","family":"Orange","hex":"#df6029","chart":true,"finish":"Even colour"},{"id":"vil-lssp-17-tiger","name":"Tiger Eyes","code":"LSSP-17","family":"Orange","hex":"#dd5526","chart":true,"finish":"Even colour"},{"id":"vil-lssp-28-tortilla","name":"Tortilla","code":"LSSP-28","family":"Brown","hex":"#b37340","chart":true,"finish":"Speckled"},{"id":"vil-pj-14-turquoise","name":"Turquoise","code":"PJ-14","family":"Blue","hex":"#5f8671","chart":true,"finish":"Even colour"},{"id":"vil-nta-23-twilight-blue","name":"Twilight Blue","code":"NTA-23","family":"Blue","hex":"#1d253a","chart":true,"finish":"Mottled"}],"shapes":[{"code":"V-25x25","kind":"square","label":"Mosaic 25x25 mm (nominal)","w":25,"h":25},{"code":"V-50x50","kind":"square","label":"Mosaic 50x50 mm (nominal)","w":50,"h":50},{"code":"V-100x100","kind":"square","label":"Square 100x100 mm","w":100,"h":100},{"code":"V-155x155","kind":"square","label":"Square 155x155 mm","w":155,"h":155},{"code":"V-50x25","kind":"rect","label":"Mosaic 50x25 mm (nominal)","w":50,"h":25},{"code":"V-100x50","kind":"rect","label":"Rectangle 100x50 mm (nominal)","w":100,"h":50},{"code":"V-150x50","kind":"rect","label":"Subway 150x50 mm","w":150,"h":50},{"code":"V-150x75","kind":"rect","label":"Subway 150x75 mm","w":150,"h":75},{"code":"V-230x75","kind":"rect","label":"Subway 230x75 mm","w":230,"h":75},{"code":"V-200x100","kind":"rect","label":"Rectangle 200x100 mm (nominal)","w":200,"h":100},{"code":"V-HEX100","kind":"hexagon","label":"Hexagon 100 mm (nominal)","w":100,"h":87},{"code":"V-HEX178","kind":"hexagon","label":"Hexagon 178x155 mm","w":178,"h":155}]};
 (function(){
@@ -140,6 +148,8 @@ var DATA = {"colours":[{"id":"vil-fern-green","name":"Fern Green","family":"Gree
   var API=(Q.get("api")||"https://web-production-d7c2c.up.railway.app").replace(/\/+$/,"");
   function $(id){return document.getElementById(id);}
   var picked=[]; // {id,shape}
+  var SF=SampleFlow({key:"villa",max:MAX,photos:"https://www.middleearthtiles.com/villa-range--view-tiles/",onNext:function(){openOv();}});
+  function save(){SF.save(picked,!picked.length);}
   var byId={}; DATA.colours.forEach(function(c){byId[c.id]={type:"col",o:c};});
   var FAMS=["White, cream and grey", "Yellow and gold", "Orange", "Pink and red", "Purple and lilac", "Blue", "Green", "Brown", "Black and charcoal"];
   var fam="", fin=""; var FINS=["Crackle", "Crystal", "Gold flake", "Mottled", "Speckled", "Even colour", "Matt"];
@@ -187,32 +197,35 @@ var DATA = {"colours":[{"id":"vil-fern-green","name":"Fern Green","family":"Gree
   function toggle(id){
     var i=idx(id);
     if(i>=0)picked.splice(i,1);
-    else{ if(picked.length>=MAX){alert("That is as many samples as we can send in one request. Remove one to add another.");return;} picked.push({id:id,shape:""}); }
-    refresh();
+    else{ if(picked.length>=MAX){SF.toast("That is as many samples as we can send in one request. Remove one to add another, or tap <b>Next</b>.");return;} picked.push({id:id,shape:""}); }
+    refresh(true);
   }
-  function refresh(){
+  function refresh(byUser){
     document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("picked",idx(c.dataset.id)>=0);});
     $("bar").classList.toggle("on",picked.length>0);
-    $("cnt").textContent=picked.length+" chosen";
+    save(); SF.update(picked.length,{userAction:byUser});
     var m=$("mini"); m.innerHTML=""; picked.forEach(function(p){var s=document.createElement("span"); thumb(byId[p.id],s); m.appendChild(s);});
   }
+  // picks saved on this device come back ticked
+  (SF.load()||[]).forEach(function(p){if(p&&(byId[p.id])&&idx(p.id)<0&&picked.length<MAX)picked.push(p);});
+  refresh();
   function renderPicks(){
     var box=$("picks"); box.innerHTML="";
     picked.forEach(function(p){
       var e=byId[p.id], r=document.createElement("div"); r.className="pick";
-      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove">&times;</button>';
+      r.innerHTML='<div class="th"></div><div><b></b><small></small></div><button class="x" type="button" aria-label="Remove this sample" title="Remove">&times;</button>';
       thumb(e,r.querySelector(".th")); r.querySelector("b").textContent=title(e); r.querySelector("small").textContent=sub(e);
       var sel=document.createElement("select"); sel.innerHTML='<option value="">Shape you have in mind (optional)</option>';
       DATA.shapes.forEach(function(s){var o=document.createElement("option"); o.value=s.code; o.textContent=s.label; if(p.shape===s.code)o.selected=true; sel.appendChild(o);});
       var dr=document.createElement("span"); dr.className="shp";
       function drawSel(){var s=null; DATA.shapes.forEach(function(x){if(x.code===p.shape)s=x;}); dr.innerHTML=s?svg(s,e.o.hex):"";}
-      sel.onchange=function(){p.shape=sel.value; drawSel(); renderGuide();};
+      sel.onchange=function(){p.shape=sel.value; save(); drawSel(); renderGuide();};
       r.children[1].appendChild(sel); r.children[1].appendChild(dr); drawSel();
       r.querySelector(".x").onclick=function(){toggle(p.id); if(!picked.length){closeOv();return;} renderPicks(); renderGuide();};
       box.appendChild(r);
     });
   }
-  var pre=Q.get("pick"); if(pre&&byId[pre]){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
+  var pre=Q.get("pick"); if(pre&&byId[pre]&&idx(pre)<0&&picked.length<MAX){picked.push({id:pre,shape:""}); refresh(); var el=document.querySelector('.card[data-id="'+pre+'"]'); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},200);}
   var guideTimer=null;
   function payloadPicks(){return picked.map(function(p){return {id:p.id,shape:p.shape};});}
   function renderGuide(){
@@ -228,7 +241,7 @@ var DATA = {"colours":[{"id":"vil-fern-green","name":"Fern Green","family":"Gree
   function openFull(u){var o=document.createElement("div"); o.className="fullguide"; o.innerHTML='<div class="fgbar"><button type="button" class="btn">Close</button></div><img alt="Your sample guide, full size">'; o.querySelector("img").src=u; o.querySelector("button").onclick=function(){o.parentNode.removeChild(o);}; document.body.appendChild(o);}
   function openOv(){ $("step1").hidden=false; $("done").hidden=true; $("msg").textContent=""; renderPicks(); renderGuide(); $("ov").classList.add("on"); $("ov").scrollTop=0; }
   function closeOv(){ $("ov").classList.remove("on"); }
-  $("go").onclick=openOv; $("back").onclick=closeOv;
+  $("back").onclick=closeOv; $("back2").onclick=closeOv;
   $("close").onclick=function(){picked=[]; refresh(); closeOv(); document.getElementById("sform").reset();};
   function mailFallback(d){
     var lines=["Villa sample request",""];
@@ -251,6 +264,7 @@ var DATA = {"colours":[{"id":"vil-fern-green","name":"Fern Green","family":"Gree
         $("send").disabled=false;
         if(!x.ok||!x.j.ok){ mailFallback(d); return; }
         $("step1").hidden=true; $("done").hidden=false;
+        picked=[]; refresh(); SF.clear();
         $("doneText").textContent=x.j.sent===false?"We have your request and will be in touch shortly. Your confirmation email may take a little longer than usual.":"We have emailed you a copy with your sample guide. We will be in touch shortly to confirm when your samples are on their way.";
       })
       .catch(function(){ $("send").disabled=false; mailFallback(d); });

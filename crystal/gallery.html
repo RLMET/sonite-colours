@@ -19,8 +19,8 @@
   a.sw:focus-visible{outline:2px solid #106b00;outline-offset:3px;border-radius:10px}
   a.sw b{display:block;font-size:14px;font-weight:normal;margin-top:7px;line-height:1.25}
   .bar{display:flex;justify-content:center;margin-top:22px}
-  .btn{font:inherit;font-weight:bold;color:#fff;background:#106b00;border-radius:999px;padding:11px 24px;text-decoration:none}
-  .btn:hover{background:#0c5200}
+  .btn{font:inherit;font-weight:bold;color:#fff;background:#5C9D2F;border-radius:999px;padding:11px 24px;text-decoration:none}
+  .btn:hover{background:#1C3A1E}
   .note{font-size:14px;color:#666;font-style:italic;margin:14px 0 0;text-align:center}
   @media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}a.sw b{font-size:13px}}
 </style>
@@ -43,7 +43,7 @@ var COLOURS = [{"id": "crystal-andaman-blue", "name": "Crystal Andaman Blue", "f
       a.querySelector("b").textContent=c.name; g.appendChild(a);
     });
   });
-  var bar=document.createElement("div"); bar.className="bar"; bar.innerHTML='<a class="btn" target="_top">Order samples</a>'; bar.firstChild.href=BASE+"index.html"; w.appendChild(bar);
+  var bar=document.createElement("div"); bar.className="bar"; bar.innerHTML='<a class="btn" target="_top">Ask for samples</a>'; bar.firstChild.href=BASE+"index.html"; w.appendChild(bar);
   var n=document.createElement("p"); n.className="note"; n.textContent="Tap a colour to order a sample. Colours are a representation: crackle glazes vary from tile to tile and batch to batch."; w.appendChild(n);
   function send(){ if(window.parent===window)return; var h=Math.ceil(w.getBoundingClientRect().height)+4;
     try{window.parent.postMessage({met:"crystal-gallery",h:h},"*");}catch(e){} }

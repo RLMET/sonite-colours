@@ -49,7 +49,7 @@ var LAID = ["laterite", "terracotta", "granite", "sandstone", "light-pink", "bro
     list.forEach(function(c){
       var d=el("div","c"); d.appendChild(el("b","",c.name));
       var f=el("div","fins");
-      [["u","Unglazed"],["g","Clear glazed"]].forEach(function(x){
+      [["u","Unglazed"],["g","Glossy glazed"]].forEach(function(x){
         if(c.fin.indexOf(x[0])<0){f.appendChild(el("div","none","Unglazed only")); return;}
         var l=el("a"); l.href=link("ct-"+c.slug+"-"+x[0]); l.target="_top";
         var ci=new Image(); ci.loading="lazy"; ci.width=300; ci.height=300; ci.src=BASE+"sw/ct-"+c.slug+"-"+x[0]+".jpg";
